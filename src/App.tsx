@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
+import { InstallPwaPrompt } from "@/components/ui/InstallPwaPrompt";
 import { useRouteTracking } from "@/hooks/useRouteTracking";
 
 const HomePage = lazy(async () => {
@@ -73,6 +74,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AppRoutes />
+      <InstallPwaPrompt />
     </BrowserRouter>
   );
 }

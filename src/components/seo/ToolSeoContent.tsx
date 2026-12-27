@@ -80,6 +80,86 @@ function getCategoryCopy(categoryName: string): CategoryCopy {
     };
   }
 
+  if (normalizedName.includes("design") || normalizedName.includes("css")) {
+    return {
+      focus: "CSS styling, color palettes, contrast accessibility, and clean SVG assets",
+      useCases: [
+        "prototype gradients, box shadows, and frosted glass panels with copy-ready CSS",
+        "verify foreground and background colors against WCAG AA/AAA contrast ratios",
+        "optimize SVG markup and export harmonious color tokens without leaving the browser",
+      ],
+      tips: [
+        "Check contrast ratios on both dark and light surfaces before shipping.",
+        "Keep CSS variables semantic so palettes are easy to theme later.",
+        "Strip unused metadata from SVGs before embedding them inline.",
+      ],
+    };
+  }
+
+  if (normalizedName.includes("data") || normalizedName.includes("format")) {
+    return {
+      focus: "structured payloads, spreadsheets, JSON diffs, and typed API contracts",
+      useCases: [
+        "convert between CSV, TSV, JSON, and YAML without uploading private exports",
+        "diff nested JSON payloads to spot schema changes before deploying",
+        "generate TypeScript interfaces straight from real sample responses",
+      ],
+      tips: [
+        "Inspect column headers and quoted commas before importing generated CSV files.",
+        "Mask secrets or production tokens if sharing diffs externally.",
+        "Validate optional fields when turning a single JSON object into TypeScript types.",
+      ],
+    };
+  }
+
+  if (normalizedName.includes("security") || normalizedName.includes("crypto")) {
+    return {
+      focus: "local hashing, token inspection, signatures, and 2FA code generation",
+      useCases: [
+        "compute SHA-256/512 checksums and HMAC signatures using Web Crypto APIs",
+        "decode JWT headers, claims, and expiration timestamps without sending tokens to a server",
+        "generate UUIDs, passphrases, and offline RFC 6238 TOTP codes securely",
+      ],
+      tips: [
+        "Never paste production secrets into sites that upload inputs to a backend.",
+        "Verify checksums over HTTPS when confirming downloaded binaries.",
+        "Use passphrases of four or more random words for memorable strong credentials.",
+      ],
+    };
+  }
+
+  if (normalizedName.includes("business") || normalizedName.includes("finance")) {
+    return {
+      focus: "pricing, margins, taxes, discounts, and investment projections",
+      useCases: [
+        "check gross margin vs markup and model stacked discounts before running promos",
+        "calculate GST/tax-inclusive prices or compare unit costs across pack sizes",
+        "estimate SIP compounding and ROI over realistic time horizons",
+      ],
+      tips: [
+        "Double-check whether your tax rate is inclusive or exclusive of the entered price.",
+        "Compare effective discount percentages rather than adding stacked percentages linearly.",
+        "Treat return projections as estimates, not guaranteed future performance.",
+      ],
+    };
+  }
+
+  if (normalizedName.includes("text") || normalizedName.includes("writing")) {
+    return {
+      focus: "clean copy, markdown drafts, URL slugs, diffs, and readability checks",
+      useCases: [
+        "draft and preview Markdown safely in real time on your device",
+        "compare revised copy line by line with Text Diff before publishing",
+        "generate URL slugs, placeholder paragraphs, and keyword frequency breakdowns",
+      ],
+      tips: [
+        "Filter common stop words to spot overused phrasing in long drafts.",
+        "Keep URL slugs lowercase, concise, and free of stop words where possible.",
+        "Preview rendered headings to verify hierarchy before exporting Markdown.",
+      ],
+    };
+  }
+
   if (normalizedName.includes("calculator")) {
     return {
       focus: "estimations, planning, and quick scenario checks",

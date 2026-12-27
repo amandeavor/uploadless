@@ -1,4 +1,4 @@
-const CACHE_VERSION = "obsidiankit-v2";
+const CACHE_VERSION = "uploadless-v1";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
@@ -7,6 +7,7 @@ const APP_SHELL_FILES = [
   "/",
   "/index.html",
   "/site.webmanifest",
+  "/og-image.svg",
   "/favicon.ico",
   "/favicon.svg",
   "/favicon-96x96.png",

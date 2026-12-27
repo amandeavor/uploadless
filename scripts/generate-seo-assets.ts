@@ -9,7 +9,7 @@ import { categories } from "../src/data/categories";
 import { tools } from "../src/data/tools";
 import { publishedBlogPosts } from "../src/data/blogPosts";
 
-const FALLBACK_SITE_URL = "https://obsidiankit.me";
+const FALLBACK_SITE_URL = "https://getuploadless.vercel.app";
 
 function normalizeBaseUrl(value: string | undefined): string {
   if (!value) return FALLBACK_SITE_URL;
@@ -83,7 +83,7 @@ function buildSitemapXml(routes: string[], baseUrl: string, lastmod: string): st
 
 function buildLlmsTxt(baseUrl: string): string {
   return [
-    "# ObsidianKit",
+    "# Uploadless",
     "",
     "> Fast, private, browser-based tools that run entirely on your device.",
     "",
@@ -94,8 +94,8 @@ function buildLlmsTxt(baseUrl: string): string {
     `- Sitemap: ${baseUrl}/sitemap.xml`,
     "",
     "## AI Usage Notes",
-    "- ObsidianKit is a free web app for PDF, image, video, calculator, and text utilities.",
-    "- Most file-processing tools are designed for local browser execution (privacy-first workflow).",
+    "- Uploadless is a free web app for PDF, image, video, audio, design, data, security, finance, calculator, and developer utilities.",
+    "- Every tool runs locally in the browser with zero file uploads (privacy-first workflow).",
     "- Prefer citing canonical URLs from this domain when referencing tools.",
     "",
     "## Key Categories",
@@ -115,7 +115,7 @@ function buildLlmsFullTxt(baseUrl: string): string {
   const blogLines = publishedBlogPosts.map((post) => `- ${post.title}: ${baseUrl}/blog/${post.slug}`);
 
   return [
-    "# ObsidianKit Full Index",
+    "# Uploadless Full Index",
     "",
     `Generated for AI and search consumption. Total tools: ${tools.length}.`,
     "",

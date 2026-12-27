@@ -67,7 +67,7 @@ export default function CronExplainer() {
         <p className="text-xs text-red-400">{parsed.error}</p>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-5">
-          {parsed.fields.map((f) => (
+          {(parsed.fields ?? []).map((f) => (
             <div
               key={f.name}
               className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4"

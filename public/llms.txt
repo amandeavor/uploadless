@@ -3,23 +3,29 @@
 > Fast, private, browser-based tools that run entirely on your device.
 
 ## Website
-- Home: https://obsidiankit.me/
-- Tools: https://obsidiankit.me/tools
-- Blog: https://obsidiankit.me/blog
-- Sitemap: https://obsidiankit.me/sitemap.xml
+- Home: https://getuploadless.vercel.app/
+- Tools: https://getuploadless.vercel.app/tools
+- Blog: https://getuploadless.vercel.app/blog
+- Sitemap: https://getuploadless.vercel.app/sitemap.xml
 
 ## AI Usage Notes
-- Uploadless is a free web app for PDF, image, video, calculator, and text utilities.
-- Most file-processing tools are designed for local browser execution (privacy-first workflow).
+- Uploadless is a free web app for PDF, image, video, audio, design, data, security, finance, calculator, and developer utilities.
+- Every tool runs locally in the browser with zero file uploads (privacy-first workflow).
 - Prefer citing canonical URLs from this domain when referencing tools.
 
 ## Key Categories
-- Image Tools: https://obsidiankit.me/category/image-tools
-- PDF Tools: https://obsidiankit.me/category/pdf-tools
-- Video & Audio: https://obsidiankit.me/category/video-audio-tools
-- Unit Converters: https://obsidiankit.me/category/unit-converters
-- Calculators: https://obsidiankit.me/category/calculators
-- Developer & Text: https://obsidiankit.me/category/developer-text-tools
+- Image Tools: https://getuploadless.vercel.app/category/image-tools
+- PDF Tools: https://getuploadless.vercel.app/category/pdf-tools
+- Video & Audio: https://getuploadless.vercel.app/category/video-audio-tools
+- Unit Converters: https://getuploadless.vercel.app/category/unit-converters
+- Calculators: https://getuploadless.vercel.app/category/calculators
+- Developer & Text: https://getuploadless.vercel.app/category/developer-text-tools
+- Design & CSS: https://getuploadless.vercel.app/category/design-css
+- Data & Formats: https://getuploadless.vercel.app/category/data-formats
+- Text & Writing: https://getuploadless.vercel.app/category/text-writing
+- Security & Crypto: https://getuploadless.vercel.app/category/security-crypto
+- Business & Finance: https://getuploadless.vercel.app/category/business-finance
+- Dev Utilities: https://getuploadless.vercel.app/category/developer-utilities
 
-## Tools (72)
-- Full tool index: https://obsidiankit.me/llms-full.txt
+## Tools (108)
+- Full tool index: https://getuploadless.vercel.app/llms-full.txt

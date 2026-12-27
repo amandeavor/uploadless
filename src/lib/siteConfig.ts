@@ -1,4 +1,4 @@
-const FALLBACK_SITE_URL = "https://obsidiankit.me";
+const FALLBACK_SITE_URL = "https://getuploadless.vercel.app";
 
 type RuntimeEnv = Record<string, string | undefined>;
 
@@ -48,7 +48,7 @@ export const ADSENSE_SLOT_INLINE = runtimeEnv.VITE_ADSENSE_SLOT_INLINE?.trim() ?
 export const GA4_MEASUREMENT_ID = runtimeEnv.VITE_GA4_MEASUREMENT_ID?.trim() ?? "";
 
 export const SUPPORT_LINKS = {
-  kofi: runtimeEnv.VITE_KOFI_URL?.trim() || "https://ko-fi.com/obsidiankit",
+  kofi: runtimeEnv.VITE_KOFI_URL?.trim() || "https://ko-fi.com/uploadless",
   githubSponsors:
     runtimeEnv.VITE_GITHUB_SPONSORS_URL?.trim() || "https://github.com/sponsors",
 };

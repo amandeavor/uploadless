@@ -233,6 +233,65 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "decode-jwt-and-generate-hashes-safely-in-the-browser",
+    title: "How to Decode JWTs and Generate SHA-256 / HMAC Hashes Safely",
+    description:
+      "Stop pasting tokens and secrets into server-backed utilities. Learn how client-side Web Crypto hashing, HMAC signing, and local JWT inspection protect sensitive credentials.",
+    publishedAt: "2026-12-27",
+    readingMinutes: 5,
+    tags: ["Security", "JWT", "SHA-256", "Web Crypto", "Privacy"],
+    isPublished: true,
+    author: DEFAULT_BLOG_AUTHOR,
+    sections: [
+      {
+        heading: "Why pasting JWTs into random websites is risky",
+        paragraphs: [
+          "A JSON Web Token often contains user IDs, email addresses, organization roles, and expiration timestamps. Even if a site promises not to log inputs, sending tokens over the network creates unnecessary exposure in logs, proxies, and analytics.",
+          "Decoding a JWT only requires Base64URL parsing and UTF-8 JSON decoding, which any modern browser can perform instantaneously with zero server requests.",
+        ],
+      },
+      {
+        heading: "Use native Web Crypto for hashes and HMAC signatures",
+        paragraphs: [
+          "Uploadless uses the browser's built-in crypto.subtle API for SHA-1, SHA-256, SHA-384, SHA-512, HMAC signing, and RFC 6238 TOTP code generation. Nothing leaves your tab, and cryptographic randomness comes directly from crypto.getRandomValues().",
+          "When verifying downloaded releases, compare the full hex digest rather than checking only the first few characters.",
+        ],
+      },
+      {
+        heading: "Quick checklist for local security workflows",
+        paragraphs: [
+          "Pair the JWT Decoder with the Timestamp Converter to double-check exp, iat, and nbf claims, and use the Passphrase Generator when creating human-memorable credentials for staging environments.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "convert-csv-json-yaml-without-uploading-data",
+    title: "Convert CSV, JSON, YAML & TypeScript Types Without Uploading Exports",
+    description:
+      "A fast local workflow for turning spreadsheet exports into typed JSON, clean YAML configs, and diffable payloads—entirely inside your browser.",
+    publishedAt: "2026-12-27",
+    readingMinutes: 4,
+    tags: ["Data Formats", "CSV", "JSON", "YAML", "TypeScript"],
+    isPublished: true,
+    author: DEFAULT_BLOG_AUTHOR,
+    sections: [
+      {
+        heading: "Keep private exports off third-party converters",
+        paragraphs: [
+          "Customer CSVs, billing exports, and internal API responses routinely contain PII or proprietary pricing. Converting them locally in the browser eliminates the upload step completely while remaining faster than round-tripping through a remote server.",
+        ],
+      },
+      {
+        heading: "Chain local data tools together",
+        paragraphs: [
+          "Start by converting TSV or CSV exports to JSON, inspect schema differences with JSON Diff, convert configuration files between JSON and YAML, and generate clean TypeScript interfaces from a real payload sample.",
+          "When you need to share results back to a spreadsheet, JSON to CSV escapes commas, quotes, and newlines automatically for clean imports.",
+        ],
+      },
+    ],
+  },
 ];
 
 const blogPostsBySlug = new Map(blogPosts.map((post) => [post.slug, post]));

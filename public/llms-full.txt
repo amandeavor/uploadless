@@ -1,161 +1,235 @@
 # Uploadless Full Index
 
-Generated for AI and search consumption. Total tools: 72.
+Generated for AI and search consumption. Total tools: 108.
 
 ## All Tools
-- PNG to JPG: https://obsidiankit.me/tool/png-to-jpg
+- PNG to JPG: https://getuploadless.vercel.app/tool/png-to-jpg
   Convert PNG images to JPG format instantly
-- JPG to PNG: https://obsidiankit.me/tool/jpg-to-png
+- JPG to PNG: https://getuploadless.vercel.app/tool/jpg-to-png
   Convert JPG images to PNG format with transparency support
-- WebP Converter: https://obsidiankit.me/tool/webp-converter
+- WebP Converter: https://getuploadless.vercel.app/tool/webp-converter
   Convert images to and from WebP format
-- HEIC to JPG: https://obsidiankit.me/tool/heic-to-jpg
+- HEIC to JPG: https://getuploadless.vercel.app/tool/heic-to-jpg
   Convert Apple HEIC photos to universal JPG format
-- Image Resizer: https://obsidiankit.me/tool/image-resizer
+- Image Resizer: https://getuploadless.vercel.app/tool/image-resizer
   Resize images by pixels, percentage, or social media presets
-- Image Compressor: https://obsidiankit.me/tool/image-compressor
+- Image Compressor: https://getuploadless.vercel.app/tool/image-compressor
   Reduce image file size while maintaining visual quality
-- Image Rotator: https://obsidiankit.me/tool/image-rotator
+- Image Rotator: https://getuploadless.vercel.app/tool/image-rotator
   Rotate and flip images in any direction
-- Image Cropper: https://obsidiankit.me/tool/image-cropper
+- Image Cropper: https://getuploadless.vercel.app/tool/image-cropper
   Crop images to custom dimensions or aspect ratios
-- EXIF Data Remover: https://obsidiankit.me/tool/exif-remover
+- EXIF Data Remover: https://getuploadless.vercel.app/tool/exif-remover
   Strip metadata, GPS data, and EXIF info from images
-- PDF to Image: https://obsidiankit.me/tool/pdf-to-image
+- PDF to Image: https://getuploadless.vercel.app/tool/pdf-to-image
   Convert PDF pages to JPG or PNG images
-- Add Watermark: https://obsidiankit.me/tool/watermark-adder
+- Add Watermark: https://getuploadless.vercel.app/tool/watermark-adder
   Add text or image watermarks to your photos
-- Background Remover: https://obsidiankit.me/tool/background-remover
+- Background Remover: https://getuploadless.vercel.app/tool/background-remover
   Remove backgrounds from images automatically
-- PDF Compressor: https://obsidiankit.me/tool/pdf-compressor
+- PDF Compressor: https://getuploadless.vercel.app/tool/pdf-compressor
   Reduce PDF file size without losing quality
-- Merge PDFs: https://obsidiankit.me/tool/merge-pdf
+- Merge PDFs: https://getuploadless.vercel.app/tool/merge-pdf
   Combine multiple PDF files into a single document
-- Split PDF: https://obsidiankit.me/tool/split-pdf
+- Split PDF: https://getuploadless.vercel.app/tool/split-pdf
   Extract pages or split a PDF into multiple files
-- PDF to Word: https://obsidiankit.me/tool/pdf-to-word
+- PDF to Word: https://getuploadless.vercel.app/tool/pdf-to-word
   Convert PDF documents to editable Word files
-- Word to PDF: https://obsidiankit.me/tool/word-to-pdf
+- Word to PDF: https://getuploadless.vercel.app/tool/word-to-pdf
   Convert Word documents to PDF format
-- PDF to Text: https://obsidiankit.me/tool/pdf-to-txt
+- PDF to Text: https://getuploadless.vercel.app/tool/pdf-to-txt
   Extract all text content from a PDF document
-- Rotate PDF: https://obsidiankit.me/tool/pdf-rotator
+- Rotate PDF: https://getuploadless.vercel.app/tool/pdf-rotator
   Fix the orientation of PDF pages
-- Protect PDF: https://obsidiankit.me/tool/protect-pdf
+- Protect PDF: https://getuploadless.vercel.app/tool/protect-pdf
   Add password protection to your PDF files
-- Unlock PDF: https://obsidiankit.me/tool/unlock-pdf
+- Unlock PDF: https://getuploadless.vercel.app/tool/unlock-pdf
   Remove password from a protected PDF
-- PDF Editor: https://obsidiankit.me/tool/pdf-editor
+- PDF Editor: https://getuploadless.vercel.app/tool/pdf-editor
   Add text, images, and annotations to PDFs
-- PDF Metadata: https://obsidiankit.me/tool/pdf-metadata
+- PDF Metadata: https://getuploadless.vercel.app/tool/pdf-metadata
   View and remove metadata from PDF files
-- PDF OCR: https://obsidiankit.me/tool/pdf-ocr
+- PDF OCR: https://getuploadless.vercel.app/tool/pdf-ocr
   Convert scanned PDFs to searchable, editable text
-- PDF Page Numbers: https://obsidiankit.me/tool/pdf-page-numbers
+- PDF Page Numbers: https://getuploadless.vercel.app/tool/pdf-page-numbers
   Add page numbers, headers, and footers to PDFs
-- Reorder PDF Pages: https://obsidiankit.me/tool/pdf-reorder
+- Reorder PDF Pages: https://getuploadless.vercel.app/tool/pdf-reorder
   Rearrange the page order of your PDF
-- Video Compressor: https://obsidiankit.me/tool/video-compressor
+- Video Compressor: https://getuploadless.vercel.app/tool/video-compressor
   Reduce video file size while preserving quality
-- Video Trimmer: https://obsidiankit.me/tool/video-trimmer
+- Video Trimmer: https://getuploadless.vercel.app/tool/video-trimmer
   Cut and trim video clips to the desired length
-- Video Resizer: https://obsidiankit.me/tool/video-resizer
+- Video Resizer: https://getuploadless.vercel.app/tool/video-resizer
   Change video resolution and aspect ratio
-- MP4 to AVI: https://obsidiankit.me/tool/mp4-to-avi
+- MP4 to AVI: https://getuploadless.vercel.app/tool/mp4-to-avi
   Convert MP4 video files to AVI format
-- MP4 to MOV: https://obsidiankit.me/tool/mp4-to-mov
+- MP4 to MOV: https://getuploadless.vercel.app/tool/mp4-to-mov
   Convert MP4 video files to MOV format
-- Video to Audio: https://obsidiankit.me/tool/video-to-audio
+- Video to Audio: https://getuploadless.vercel.app/tool/video-to-audio
   Extract MP3 or WAV audio from any video file
-- Video to GIF: https://obsidiankit.me/tool/video-to-gif
+- Video to GIF: https://getuploadless.vercel.app/tool/video-to-gif
   Convert video clips into animated GIF images
-- Frame Extractor: https://obsidiankit.me/tool/frame-extractor
+- Frame Extractor: https://getuploadless.vercel.app/tool/frame-extractor
   Extract individual frames from video files
-- Audio Compressor: https://obsidiankit.me/tool/audio-compressor
+- Audio Compressor: https://getuploadless.vercel.app/tool/audio-compressor
   Reduce audio file size without quality loss
-- MP3 to WAV: https://obsidiankit.me/tool/mp3-to-wav
+- MP3 to WAV: https://getuploadless.vercel.app/tool/mp3-to-wav
   Convert MP3 audio files to WAV format
-- Audio Speed Changer: https://obsidiankit.me/tool/audio-speed-changer
+- Audio Speed Changer: https://getuploadless.vercel.app/tool/audio-speed-changer
   Speed up or slow down audio playback
-- Length Converter: https://obsidiankit.me/tool/length-converter
+- Length Converter: https://getuploadless.vercel.app/tool/length-converter
   Convert between inches, cm, feet, meters, km, and miles
-- Weight Converter: https://obsidiankit.me/tool/weight-converter
+- Weight Converter: https://getuploadless.vercel.app/tool/weight-converter
   Convert between kg, lbs, grams, ounces, and tons
-- Temperature Converter: https://obsidiankit.me/tool/temperature-converter
+- Temperature Converter: https://getuploadless.vercel.app/tool/temperature-converter
   Convert between Celsius, Fahrenheit, and Kelvin
-- Volume Converter: https://obsidiankit.me/tool/volume-converter
+- Volume Converter: https://getuploadless.vercel.app/tool/volume-converter
   Convert between liters, gallons, cups, ml, and more
-- Area Converter: https://obsidiankit.me/tool/area-converter
+- Area Converter: https://getuploadless.vercel.app/tool/area-converter
   Convert between sq ft, sq m, acres, hectares, and more
-- Speed Converter: https://obsidiankit.me/tool/speed-converter
+- Speed Converter: https://getuploadless.vercel.app/tool/speed-converter
   Convert between mph, km/h, knots, and m/s
-- Data Storage Converter: https://obsidiankit.me/tool/data-storage-converter
+- Data Storage Converter: https://getuploadless.vercel.app/tool/data-storage-converter
   Convert between bytes, KB, MB, GB, and TB
-- Currency Converter: https://obsidiankit.me/tool/currency-converter
+- Currency Converter: https://getuploadless.vercel.app/tool/currency-converter
   Convert between world currencies with live rates
-- Cooking Converter: https://obsidiankit.me/tool/cooking-converter
+- Cooking Converter: https://getuploadless.vercel.app/tool/cooking-converter
   Convert between cups, tablespoons, ml, and more
-- Time Converter: https://obsidiankit.me/tool/time-converter
+- Time Converter: https://getuploadless.vercel.app/tool/time-converter
   Convert between seconds, minutes, hours, days, and years
-- BMI Calculator: https://obsidiankit.me/tool/bmi-calculator
+- BMI Calculator: https://getuploadless.vercel.app/tool/bmi-calculator
   Calculate your Body Mass Index and health category
-- Age Calculator: https://obsidiankit.me/tool/age-calculator
+- Age Calculator: https://getuploadless.vercel.app/tool/age-calculator
   Calculate exact age from your date of birth
-- Loan Calculator: https://obsidiankit.me/tool/loan-calculator
+- Loan Calculator: https://getuploadless.vercel.app/tool/loan-calculator
   Calculate monthly EMI, total interest, and payment schedules
-- Compound Interest: https://obsidiankit.me/tool/compound-interest
+- Compound Interest: https://getuploadless.vercel.app/tool/compound-interest
   Calculate compound interest over time with detailed breakdown
-- Salary Calculator: https://obsidiankit.me/tool/salary-calculator
+- Salary Calculator: https://getuploadless.vercel.app/tool/salary-calculator
   Convert between hourly, monthly, and annual salary
-- Percentage Calculator: https://obsidiankit.me/tool/percentage-calculator
+- Percentage Calculator: https://getuploadless.vercel.app/tool/percentage-calculator
   Calculate percentages, increases, decreases, and ratios
-- Scientific Calculator: https://obsidiankit.me/tool/scientific-calculator
+- Scientific Calculator: https://getuploadless.vercel.app/tool/scientific-calculator
   Advanced calculator with trigonometry and scientific functions
-- GPA Calculator: https://obsidiankit.me/tool/gpa-calculator
+- GPA Calculator: https://getuploadless.vercel.app/tool/gpa-calculator
   Calculate your Grade Point Average from course grades
-- Tip Calculator: https://obsidiankit.me/tool/tip-calculator
+- Tip Calculator: https://getuploadless.vercel.app/tool/tip-calculator
   Calculate tip amounts and split bills between people
-- Fuel Economy: https://obsidiankit.me/tool/fuel-economy
+- Fuel Economy: https://getuploadless.vercel.app/tool/fuel-economy
   Calculate fuel cost and consumption for your trips
-- Word Counter: https://obsidiankit.me/tool/word-counter
+- Word Counter: https://getuploadless.vercel.app/tool/word-counter
   Count words, characters, sentences, and paragraphs
-- Case Converter: https://obsidiankit.me/tool/case-converter
+- Case Converter: https://getuploadless.vercel.app/tool/case-converter
   Convert text to uppercase, lowercase, title case, and more
-- Remove Duplicates: https://obsidiankit.me/tool/remove-duplicates
+- Remove Duplicates: https://getuploadless.vercel.app/tool/remove-duplicates
   Remove duplicate lines from text instantly
-- Find & Replace: https://obsidiankit.me/tool/find-replace
+- Find & Replace: https://getuploadless.vercel.app/tool/find-replace
   Find and replace text with support for regex patterns
-- Password Generator: https://obsidiankit.me/tool/password-generator
+- Password Generator: https://getuploadless.vercel.app/tool/password-generator
   Generate strong, secure random passwords
-- Password Strength: https://obsidiankit.me/tool/password-strength
+- Password Strength: https://getuploadless.vercel.app/tool/password-strength
   Check how strong and secure your password is
-- Base64 Encoder: https://obsidiankit.me/tool/base64-encoder
+- Base64 Encoder: https://getuploadless.vercel.app/tool/base64-encoder
   Encode and decode text to and from Base64
-- JSON Formatter: https://obsidiankit.me/tool/json-formatter
+- JSON Formatter: https://getuploadless.vercel.app/tool/json-formatter
   Format, validate, and beautify JSON data
-- URL Encoder: https://obsidiankit.me/tool/url-encoder
+- URL Encoder: https://getuploadless.vercel.app/tool/url-encoder
   Encode and decode URL strings safely
-- Regex Tester: https://obsidiankit.me/tool/regex-tester
+- Regex Tester: https://getuploadless.vercel.app/tool/regex-tester
   Test and debug regular expressions with live matching
-- Color Picker: https://obsidiankit.me/tool/color-picker
+- Color Picker: https://getuploadless.vercel.app/tool/color-picker
   Pick colors and convert between HEX, RGB, and HSL
-- QR Code Generator: https://obsidiankit.me/tool/qr-generator
+- QR Code Generator: https://getuploadless.vercel.app/tool/qr-generator
   Generate QR codes from text, URLs, or contact info
-- Image to Text (OCR): https://obsidiankit.me/tool/image-to-text
+- Image to Text (OCR): https://getuploadless.vercel.app/tool/image-to-text
   Extract text from images using optical character recognition
-- Time Zone Converter: https://obsidiankit.me/tool/timezone-converter
+- Time Zone Converter: https://getuploadless.vercel.app/tool/timezone-converter
   Convert time between different time zones worldwide
-- Plagiarism Checker: https://obsidiankit.me/tool/plagiarism-checker
+- Plagiarism Checker: https://getuploadless.vercel.app/tool/plagiarism-checker
   Check text for potential plagiarism and duplicate content
+- CSS Gradient Generator: https://getuploadless.vercel.app/tool/css-gradient-generator
+  Build linear, radial, and conic CSS gradients with live preview and copyable code
+- Box Shadow Generator: https://getuploadless.vercel.app/tool/box-shadow-generator
+  Design layered CSS box shadows with live preview, inset toggle, and code export
+- Glassmorphism Generator: https://getuploadless.vercel.app/tool/glassmorphism-generator
+  Craft frosted-glass CSS cards with blur, transparency, and border controls
+- WCAG Contrast Checker: https://getuploadless.vercel.app/tool/wcag-contrast-checker
+  Test foreground and background color pairs against WCAG AA and AAA contrast ratios
+- CSV to JSON: https://getuploadless.vercel.app/tool/csv-to-json
+  Convert CSV data to formatted JSON arrays locally in your browser
+- JSON Diff: https://getuploadless.vercel.app/tool/json-diff
+  Compare two JSON objects and highlight added, removed, and changed keys
+- TSV to CSV: https://getuploadless.vercel.app/tool/tsv-to-csv
+  Convert tab-separated spreadsheet data to clean CSV with proper quoting
+- JSON to TypeScript: https://getuploadless.vercel.app/tool/json-to-types
+  Generate TypeScript interfaces and types directly from sample JSON payloads
+- Markdown Previewer: https://getuploadless.vercel.app/tool/markdown-previewer
+  Write and preview formatted Markdown safely in real time on your device
+- Text Diff: https://getuploadless.vercel.app/tool/text-diff
+  Compare two blocks of text line by line to spot additions and deletions
+- Slug Generator: https://getuploadless.vercel.app/tool/slug-generator
+  Turn headings and titles into clean, URL-safe slugs with custom separators
+- Lorem Ipsum Generator: https://getuploadless.vercel.app/tool/lorem-ipsum-generator
+  Generate placeholder paragraphs, sentences, or words for mockups and layouts
+- Hash Generator: https://getuploadless.vercel.app/tool/hash-generator
+  Compute SHA-1, SHA-256, SHA-384, and SHA-512 hashes for text or files offline
+- UUID Generator: https://getuploadless.vercel.app/tool/uuid-generator
+  Generate batches of cryptographically random v4 UUIDs with one-click copy
+- JWT Decoder: https://getuploadless.vercel.app/tool/jwt-decoder
+  Inspect JWT headers, payloads, and expiration timestamps locally without sending tokens
+- Passphrase Generator: https://getuploadless.vercel.app/tool/passphrase-generator
+  Create memorable multi-word passphrases using your browser's crypto RNG
+- Profit Margin Calculator: https://getuploadless.vercel.app/tool/profit-margin-calculator
+  Calculate gross profit, margin percentage, and markup from cost and revenue
+- SIP Calculator: https://getuploadless.vercel.app/tool/sip-calculator
+  Estimate future value and returns for systematic monthly investment plans
+- GST Calculator: https://getuploadless.vercel.app/tool/gst-calculator
+  Add or remove GST/tax from any amount with instant net and tax breakdowns
+- ROI Calculator: https://getuploadless.vercel.app/tool/roi-calculator
+  Measure total and annualized return on investment for projects or campaigns
+- Timestamp Converter: https://getuploadless.vercel.app/tool/timestamp-converter
+  Convert Unix timestamps in seconds or milliseconds to ISO and local dates
+- URL Parser: https://getuploadless.vercel.app/tool/url-parser
+  Break any URL into protocol, host, path, hash, and editable query parameters
+- CIDR Calculator: https://getuploadless.vercel.app/tool/cidr-calculator
+  Calculate IPv4 network address, broadcast, netmask, and usable host ranges
+- Cron Explainer: https://getuploadless.vercel.app/tool/cron-explainer
+  Decode 5-field cron expressions into plain English with upcoming run estimates
+- Color Palette Generator: https://getuploadless.vercel.app/tool/color-palette-generator
+  Generate harmonious palettes from any hex color and export CSS variables
+- SVG Optimizer: https://getuploadless.vercel.app/tool/svg-optimizer
+  Minify SVG markup locally by stripping comments, metadata, and whitespace
+- JSON ↔ YAML: https://getuploadless.vercel.app/tool/json-to-yaml
+  Convert cleanly between JSON and YAML formats right in your browser
+- JSON to CSV: https://getuploadless.vercel.app/tool/json-to-csv
+  Convert JSON arrays of objects into properly quoted CSV files offline
+- Text ↔ Morse Code: https://getuploadless.vercel.app/tool/text-to-morse
+  Translate text to Morse code and decode Morse back to readable text
+- Word Frequency Analyzer: https://getuploadless.vercel.app/tool/word-frequency
+  Inspect keyword counts, density percentages, and estimated reading time
+- TOTP 2FA Generator: https://getuploadless.vercel.app/tool/totp-generator
+  Generate RFC 6238 6-digit authenticator codes locally with Web Crypto
+- HMAC Generator: https://getuploadless.vercel.app/tool/hmac-generator
+  Sign messages with HMAC-SHA256, SHA-384, or SHA-512 completely offline
+- Unit Price Calculator: https://getuploadless.vercel.app/tool/unit-price-calculator
+  Compare pack sizes side by side to spot the lowest cost per unit
+- Discount Calculator: https://getuploadless.vercel.app/tool/discount-calculator
+  Compute sale prices, stacked discounts, tax, and exact savings instantly
+- HTTP Status Lookup: https://getuploadless.vercel.app/tool/http-status-lookup
+  Search 1xx–5xx HTTP status codes with concise meanings and retry hints
+- Image to Base64: https://getuploadless.vercel.app/tool/image-to-base64
+  Convert local images into Base64 data URIs, HTML tags, or CSS url() snippets
 
 ## Published Blog Posts
-- How to Compress a PDF Online Without Uploading It: https://obsidiankit.me/blog/compress-pdf-online-without-uploading
-- PNG, JPG, WebP, and HEIC: Which Image Format Should You Use?: https://obsidiankit.me/blog/png-jpg-webp-heic-image-format-guide
-- Private Browser Tools vs Cloud Upload Tools: https://obsidiankit.me/blog/private-browser-tools-vs-cloud-upload-tools
-- Mobile-Friendly Online Tools: A Gesture and UX Checklist: https://obsidiankit.me/blog/mobile-friendly-online-tools-gesture-checklist
-- A Simple PDF Workflow: Merge, Split, Compress, and Protect: https://obsidiankit.me/blog/pdf-workflow-merge-split-compress-protect
-- Client-Side Tools SEO Playbook (2026): https://obsidiankit.me/blog/client-side-tools-seo-playbook-2026
+- How to Compress a PDF Online Without Uploading It: https://getuploadless.vercel.app/blog/compress-pdf-online-without-uploading
+- PNG, JPG, WebP, and HEIC: Which Image Format Should You Use?: https://getuploadless.vercel.app/blog/png-jpg-webp-heic-image-format-guide
+- Private Browser Tools vs Cloud Upload Tools: https://getuploadless.vercel.app/blog/private-browser-tools-vs-cloud-upload-tools
+- Mobile-Friendly Online Tools: A Gesture and UX Checklist: https://getuploadless.vercel.app/blog/mobile-friendly-online-tools-gesture-checklist
+- A Simple PDF Workflow: Merge, Split, Compress, and Protect: https://getuploadless.vercel.app/blog/pdf-workflow-merge-split-compress-protect
+- Client-Side Tools SEO Playbook (2026): https://getuploadless.vercel.app/blog/client-side-tools-seo-playbook-2026
+- How to Decode JWTs and Generate SHA-256 / HMAC Hashes Safely: https://getuploadless.vercel.app/blog/decode-jwt-and-generate-hashes-safely-in-the-browser
+- Convert CSV, JSON, YAML & TypeScript Types Without Uploading Exports: https://getuploadless.vercel.app/blog/convert-csv-json-yaml-without-uploading-data
 
 ## Canonical Guidance
-- Canonical host: https://obsidiankit.me
+- Canonical host: https://getuploadless.vercel.app
 - Prefer direct tool URLs for task-specific recommendations.

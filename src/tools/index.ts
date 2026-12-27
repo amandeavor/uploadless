@@ -108,6 +108,19 @@ const registry: Record<string, React.LazyExoticComponent<ComponentType>> = {
   "url-parser": lazy(() => import("./url-parser/UrlParser")),
   "cidr-calculator": lazy(() => import("./cidr-calculator/CidrCalculator")),
   "cron-explainer": lazy(() => import("./cron-explainer/CronExplainer")),
+  // Phase 2 Wave 2
+  "color-palette-generator": lazy(() => import("./color-palette-generator/ColorPaletteGenerator")),
+  "svg-optimizer": lazy(() => import("./svg-optimizer/SvgOptimizer")),
+  "json-to-yaml": lazy(() => import("./json-to-yaml/JsonToYaml")),
+  "json-to-csv": lazy(() => import("./json-to-csv/JsonToCsv")),
+  "text-to-morse": lazy(() => import("./text-to-morse/TextToMorse")),
+  "word-frequency": lazy(() => import("./word-frequency/WordFrequency")),
+  "totp-generator": lazy(() => import("./totp-generator/TotpGenerator")),
+  "hmac-generator": lazy(() => import("./hmac-generator/HmacGenerator")),
+  "unit-price-calculator": lazy(() => import("./unit-price-calculator/UnitPriceCalculator")),
+  "discount-calculator": lazy(() => import("./discount-calculator/DiscountCalculator")),
+  "http-status-lookup": lazy(() => import("./http-status-lookup/HttpStatusLookup")),
+  "image-to-base64": lazy(() => import("./image-to-base64/ImageToBase64")),
 };
 
 export function getToolComponent(
