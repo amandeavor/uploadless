@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Copy, Download, ShieldCheck, Upload, Workflow } from "lucide-react";
+import { ArrowRight, Check, Copy, Download, ShieldCheck, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "@/components/seo/SeoHead";
+import { cn } from "@/lib/utils";
 
 type OutputFormat = "image/webp" | "image/jpeg" | "image/png";
+type ActivePipeline = "image" | "text";
 
 const FORMAT_EXT: Record<OutputFormat, string> = {
   "image/webp": "webp",
@@ -35,6 +37,8 @@ function toBase64Utf8(text: string): string {
 }
 
 export function WorkflowsPage() {
+  const [activePipeline, setActivePipeline] = useState<ActivePipeline>("image");
+
   // ─── Image Publish Pipeline ─────────────────────────
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [maxWidth, setMaxWidth] = useState("1600");
@@ -151,7 +155,7 @@ export function WorkflowsPage() {
 
   const copy = (value: string, id: string) => {
     if (!value) return;
-    void navigator.clipboard.writeText(value);
+    void navigator.clipboard.writeText(value).catch(() => {});
     setCopiedId(id);
     window.setTimeout(() => setCopiedId(null), 1400);
   };
@@ -162,10 +166,10 @@ export function WorkflowsPage() {
       : 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
+    <>
       <SeoHead
         metadata={{
-          title: "Local Workflows — Chain Browser Tools in One Click | Uploadless",
+          title: "Local Workflows — Chain Browser Tools | Uploadless",
           description:
             "Run multi-step image optimization (resize, convert, compress, strip EXIF) and text/JSON transforms together completely offline in your browser.",
           keywords: [
@@ -173,247 +177,309 @@ export function WorkflowsPage() {
             "local workflows",
             "tool chaining",
             "batch image optimizer",
-            "strip exif online offline",
+            "strip exif offline",
             "json base64 sha256",
           ],
           path: "/workflows",
         }}
       />
 
-      <header className="mb-10 max-w-2xl space-y-3">
-        <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent-brand)]">
-          <Workflow className="h-3.5 w-3.5" />
-          One-Click Pipelines
-        </p>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
-          Chain local tools together.
-        </h1>
-        <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-          Skip hopping between tabs. Run common multi-step workflows in a single pass—zero uploads, zero server queues.
-        </p>
-      </header>
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:px-10">
+        {/* Editorial Header — matches HomePage & ToolsPage */}
+        <header>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+            Workflows · 2 Local Pipelines ·{" "}
+            <span className="text-[var(--color-sage)]">Zero Uploads</span>
+          </p>
 
-      <div className="space-y-12">
-        {/* Pipeline 1: Image Publish */}
-        <section className="rounded-3xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-sage)]">
-                01 · Image Publish Pipeline
+              <h1 className="home-hero-serif text-balance text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+                Chain tools,{" "}
+                <em className="italic text-[var(--color-accent-brand)]">in one pass.</em>
+              </h1>
+              <p className="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+                Skip hopping between tabs. Run common multi-step image and data workflows directly
+                inside your browser with no server queues.
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-text-primary)]">
-                Resize → Convert → Compress → Strip EXIF
-              </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-sage)]/30 bg-[var(--color-sage)]/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--color-sage)]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              On-Device Canvas
-            </span>
+
+            <Link
+              to="/tools"
+              className="group inline-flex h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-accent-brand)]"
+            >
+              Browse full index
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-6">
-              <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-5 py-8 text-center transition-colors hover:border-[var(--color-accent-brand)]">
-                <Upload className="h-5 w-5 text-[var(--color-accent-brand)]" />
-                <span className="text-sm font-medium text-[var(--color-text-primary)]">
-                  {sourceFile ? sourceFile.name : "Choose an image to run the full pipeline"}
-                </span>
-                <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
-                  {sourceFile ? formatBytes(sourceFile.size) : "PNG, JPG, WebP, GIF — never uploaded"}
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0] ?? null;
-                    setSourceFile(f);
-                    setResult(null);
-                    setImageError(null);
-                  }}
-                  className="sr-only"
-                />
-              </label>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <label className="space-y-1.5 text-xs text-[var(--color-text-secondary)]">
-                  Max Width (px)
-                  <input
-                    type="number"
-                    min="64"
-                    max="8000"
-                    value={maxWidth}
-                    onChange={(e) => setMaxWidth(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
-                  />
-                </label>
-                <label className="space-y-1.5 text-xs text-[var(--color-text-secondary)]">
-                  Output Format
-                  <select
-                    value={format}
-                    onChange={(e) => setFormat(e.target.value as OutputFormat)}
-                    className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          {/* Underline tabs — identical pattern to ToolsPage */}
+          <div className="mt-9 border-b border-[var(--color-border-primary)]">
+            <div
+              role="tablist"
+              aria-label="Choose a local workflow"
+              className="flex items-center gap-2 overflow-x-auto pb-px"
+            >
+              {[
+                { id: "image" as const, num: "01", label: "Image Publish Pipeline" },
+                { id: "text" as const, num: "02", label: "Text & Dev Inspector" },
+              ].map((tab) => {
+                const isSelected = activePipeline === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActivePipeline(tab.id)}
+                    className={cn(
+                      "shrink-0 border-b-2 px-3 py-2.5 text-[13px] font-semibold transition-colors",
+                      isSelected
+                        ? "border-[var(--color-accent-brand)] text-[var(--color-text-primary)]"
+                        : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",
+                    )}
                   >
-                    <option value="image/webp">WebP (Smallest)</option>
-                    <option value="image/jpeg">JPG</option>
-                    <option value="image/png">PNG (Lossless)</option>
-                  </select>
-                </label>
-                <label className="space-y-1.5 text-xs text-[var(--color-text-secondary)]">
-                  Quality ({quality}%)
-                  <input
-                    type="range"
-                    min="40"
-                    max="98"
-                    value={quality}
-                    disabled={format === "image/png"}
-                    onChange={(e) => setQuality(Number(e.target.value))}
-                    className="mt-2.5 w-full accent-[var(--color-accent-brand)] disabled:opacity-40"
-                  />
-                </label>
-              </div>
-
-              <button
-                type="button"
-                disabled={!sourceFile || processing}
-                onClick={() => void runImagePipeline()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent-brand)] px-5 py-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-45"
-              >
-                {processing ? "Processing locally..." : "Run Pipeline (EXIF auto-stripped)"}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-
-              {imageError ? <p className="text-xs text-red-400">{imageError}</p> : null}
-            </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-5 lg:col-span-6">
-              {result && sourceFile ? (
-                <div className="space-y-4">
-                  <img
-                    src={result.url}
-                    alt={result.filename}
-                    className="max-h-52 w-full rounded-xl border border-[var(--color-border-primary)] object-contain"
-                  />
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-mono text-[var(--color-text-secondary)]">
-                      {formatBytes(sourceFile.size)} → <strong className="text-[var(--color-text-primary)]">{formatBytes(result.bytes)}</strong>
-                    </span>
-                    <span className="font-mono font-semibold text-[var(--color-sage)]">
-                      {savedPct >= 0 ? `-${savedPct.toFixed(1)}% smaller` : `+${Math.abs(savedPct).toFixed(1)}%`}
-                    </span>
-                    <span className="font-mono text-[var(--color-text-muted)]">
-                      {result.width} × {result.height}
-                    </span>
-                  </div>
-                  <a
-                    href={result.url}
-                    download={result.filename}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-primary)]"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Download {result.filename}
-                  </a>
-                </div>
-              ) : (
-                <div className="my-auto py-8 text-center text-xs text-[var(--color-text-muted)]">
-                  Drop an image and run the pipeline to preview your clean, metadata-free export.
-                </div>
-              )}
+                    <span className="mr-2 font-mono text-[10px] opacity-70">{tab.num}</span>
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </section>
+        </header>
 
-        {/* Pipeline 2: Text & Dev Inspector */}
-        <section className="rounded-3xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-accent-brand)]">
-                02 · Text &amp; Dev Inspector
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-text-primary)]">
-                JSON Validate → Slug → Base64 → URL → SHA-256
-              </h2>
-            </div>
-            <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
-              {textOutputs.bytes} B · {textOutputs.words} words · {textOutputs.jsonStatus}
-            </span>
-          </div>
-
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            rows={4}
-            placeholder="Paste text, a heading, or JSON payload..."
-            className="mb-5 w-full resize-y rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
-          />
-
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {[
-              { id: "slug", label: "URL Slug", value: textOutputs.slug || "—" },
-              { id: "sha256", label: "SHA-256 Hash", value: sha256 || "—" },
-              { id: "base64", label: "Base64", value: textOutputs.base64 || "—" },
-              { id: "url", label: "URL Encoded", value: textOutputs.urlEncoded || "—" },
-            ].map((item) => (
-              <div
-                key={item.id}
-                className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4"
-              >
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
-                    {item.label}
-                  </p>
-                  <p className="mt-1 break-all font-mono text-xs text-[var(--color-text-primary)]">
-                    {item.value}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => copy(item.value, item.id)}
-                  aria-label={`Copy ${item.label}`}
-                  className="shrink-0 rounded-lg border border-[var(--color-border-primary)] p-1.5 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-                >
-                  {copiedId === item.id ? (
-                    <Check className="h-3.5 w-3.5 text-[var(--color-sage)]" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" />
-                  )}
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {textOutputs.formattedJson ? (
-            <div className="mt-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-sage)]">
-                  Formatted JSON
+        {/* Pipeline Content — flat hairline editorial grid */}
+        {activePipeline === "image" ? (
+          <section className="mt-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="home-hero-serif text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[1.75rem]">
+                  Resize, convert, compress &amp; strip EXIF.
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                  Re-encoded locally through HTML Canvas so camera metadata and GPS tags are removed automatically.
                 </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-sage)]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                On-device canvas
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-border-primary)] lg:grid-cols-12">
+              <div className="space-y-5 bg-[var(--color-bg-card)] p-6 lg:col-span-6">
+                <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-border-hover)] bg-[var(--color-bg-primary)] px-5 py-9 text-center transition-colors hover:border-[var(--color-accent-brand)]/60">
+                  <Upload className="h-5 w-5 text-[var(--color-accent-brand)]" />
+                  <span className="text-sm font-medium text-[var(--color-text-primary)]">
+                    {sourceFile ? sourceFile.name : "Select a local image"}
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                    {sourceFile ? formatBytes(sourceFile.size) : "PNG, JPG, WebP, GIF · Never uploaded"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0] ?? null;
+                      setSourceFile(f);
+                      setResult(null);
+                      setImageError(null);
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <label className="space-y-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+                    Max width (px)
+                    <input
+                      type="number"
+                      min="64"
+                      max="8000"
+                      value={maxWidth}
+                      onChange={(e) => setMaxWidth(e.target.value)}
+                      className="h-10 w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 font-mono text-xs text-[var(--color-text-primary)] outline-none focus:border-[var(--color-border-hover)]"
+                    />
+                  </label>
+
+                  <label className="space-y-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+                    Format
+                    <select
+                      value={format}
+                      onChange={(e) => setFormat(e.target.value as OutputFormat)}
+                      className="h-10 w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 font-mono text-xs text-[var(--color-text-primary)] outline-none focus:border-[var(--color-border-hover)]"
+                    >
+                      <option value="image/webp">WebP</option>
+                      <option value="image/jpeg">JPG</option>
+                      <option value="image/png">PNG</option>
+                    </select>
+                  </label>
+
+                  <label className="space-y-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+                    Quality ({quality}%)
+                    <input
+                      type="range"
+                      min="40"
+                      max="98"
+                      value={quality}
+                      disabled={format === "image/png"}
+                      onChange={(e) => setQuality(Number(e.target.value))}
+                      className="mt-3 w-full accent-[var(--color-accent-brand)] disabled:opacity-40"
+                    />
+                  </label>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => copy(textOutputs.formattedJson, "json")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-primary)] px-2.5 py-1 text-[11px] text-[var(--color-text-secondary)]"
+                  disabled={!sourceFile || processing}
+                  onClick={() => void runImagePipeline()}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-accent-brand)] px-5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-45"
                 >
-                  {copiedId === "json" ? <Check className="h-3 w-3 text-[var(--color-sage)]" /> : <Copy className="h-3 w-3" />}
-                  {copiedId === "json" ? "Copied" : "Copy"}
+                  {processing ? "Processing locally..." : "Run pipeline"}
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
-              </div>
-              <pre className="overflow-x-auto font-mono text-xs text-[var(--color-text-primary)]">
-                {textOutputs.formattedJson}
-              </pre>
-            </div>
-          ) : null}
-        </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-primary)] pt-6 text-xs text-[var(--color-text-secondary)]">
-          <span>Looking for a single focused utility?</span>
-          <Link
-            to="/tools"
-            className="inline-flex items-center gap-1.5 font-medium text-[var(--color-accent-brand)] hover:underline"
-          >
-            Browse all 108 tools
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+                {imageError ? <p className="text-xs text-red-400">{imageError}</p> : null}
+              </div>
+
+              <div className="flex flex-col justify-center bg-[var(--color-bg-primary)] p-6 lg:col-span-6">
+                {result && sourceFile ? (
+                  <div className="space-y-4">
+                    <img
+                      src={result.url}
+                      alt={result.filename}
+                      className="max-h-56 w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] object-contain"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-primary)] pt-3 text-xs">
+                      <span className="font-mono text-[var(--color-text-secondary)]">
+                        {formatBytes(sourceFile.size)} →{" "}
+                        <strong className="text-[var(--color-text-primary)]">
+                          {formatBytes(result.bytes)}
+                        </strong>
+                      </span>
+                      <span className="font-mono font-semibold text-[var(--color-sage)]">
+                        {savedPct >= 0
+                          ? `-${savedPct.toFixed(1)}%`
+                          : `+${Math.abs(savedPct).toFixed(1)}%`}
+                      </span>
+                      <span className="font-mono text-[var(--color-text-muted)]">
+                        {result.width}×{result.height}
+                      </span>
+                    </div>
+                    <a
+                      href={result.url}
+                      download={result.filename}
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent-brand)]/55"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Download {result.filename}
+                    </a>
+                  </div>
+                ) : (
+                  <div className="py-10 text-center">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+                      Output preview
+                    </p>
+                    <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+                      Choose an image and run the pipeline to inspect your clean export.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="mt-8">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="home-hero-serif text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[1.75rem]">
+                  Inspect JSON, slug, Base64, URL &amp; SHA-256.
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                  Paste any text, heading, or API payload to compute every output simultaneously on your device.
+                </p>
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                {textOutputs.bytes} B · {textOutputs.words} words ·{" "}
+                <span className={textOutputs.formattedJson ? "text-[var(--color-sage)]" : ""}>
+                  {textOutputs.jsonStatus}
+                </span>
+              </span>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)]">
+              <textarea
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                rows={4}
+                aria-label="Input text or JSON payload"
+                placeholder="Paste text, a heading, or JSON payload..."
+                className="w-full resize-y border-b border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-5 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)]"
+              />
+
+              <div className="grid grid-cols-1 gap-px bg-[var(--color-border-primary)] md:grid-cols-2">
+                {[
+                  { id: "slug", label: "URL Slug", value: textOutputs.slug || "—" },
+                  { id: "sha256", label: "SHA-256 Digest", value: sha256 || "—" },
+                  { id: "base64", label: "Base64", value: textOutputs.base64 || "—" },
+                  { id: "url", label: "URL Encoded", value: textOutputs.urlEncoded || "—" },
+                ].map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-start justify-between gap-3 bg-[var(--color-bg-card)] p-5"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+                        {item.label}
+                      </p>
+                      <p className="mt-1.5 break-all font-mono text-xs leading-relaxed text-[var(--color-text-primary)]">
+                        {item.value}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copy(item.value, item.id)}
+                      aria-label={`Copy ${item.label}`}
+                      className="shrink-0 rounded-lg border border-[var(--color-border-primary)] p-2 text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                    >
+                      {copiedId === item.id ? (
+                        <Check className="h-3.5 w-3.5 text-[var(--color-sage)]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {textOutputs.formattedJson ? (
+                <div className="border-t border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-5">
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-sage)]">
+                      Formatted JSON
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => copy(textOutputs.formattedJson, "json")}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                    >
+                      {copiedId === "json" ? (
+                        <Check className="h-3 w-3 text-[var(--color-sage)]" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      {copiedId === "json" ? "Copied" : "Copy"}
+                    </button>
+                  </div>
+                  <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-text-primary)]">
+                    {textOutputs.formattedJson}
+                  </pre>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        )}
       </div>
-    </div>
+    </>
   );
 }
