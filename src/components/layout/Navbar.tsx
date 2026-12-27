@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { tools } from "@/data/tools";
 import { cn } from "@/lib/utils";
@@ -8,6 +9,7 @@ import { useCommandPaletteStore } from "@/stores/commandPaletteStore";
 export function Navbar() {
   const { pathname } = useLocation();
   const openPalette = useCommandPaletteStore((state) => state.open);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const isToolsActive = pathname === "/tools" || pathname.startsWith("/category/");
   const isWorkflowsActive = pathname === "/workflows";
@@ -118,8 +120,64 @@ export function Navbar() {
           </button>
 
           <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] md:hidden"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </nav>
+
+      {mobileOpen ? (
+        <div className="border-t border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-5 py-3 md:hidden">
+          <div className="flex flex-col divide-y divide-[var(--color-border-primary)]">
+            <Link
+              to="/tools"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                "flex items-center justify-between py-3 text-sm font-medium transition-colors",
+                isToolsActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-primary)]",
+              )}
+            >
+              <span>Index</span>
+              <span className="font-mono text-xs text-[var(--color-text-muted)]">
+                {tools.length}
+              </span>
+            </Link>
+            <Link
+              to="/workflows"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                "py-3 text-sm font-medium transition-colors",
+                isWorkflowsActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-primary)]",
+              )}
+            >
+              Workflows
+            </Link>
+            <Link
+              to="/blog"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                "py-3 text-sm font-medium transition-colors",
+                isBlogActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-primary)]",
+              )}
+            >
+              Notes
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }
