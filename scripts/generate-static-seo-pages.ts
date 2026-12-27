@@ -155,6 +155,23 @@ function getMetadata(route: string): SeoMetadata {
     return buildToolsIndexSeo(tools, categories);
   }
 
+  if (route === "/workflows") {
+    return {
+      title: "Local Workflows — Chain Browser Tools | Uploadless",
+      description:
+        "Run multi-step image optimization (resize, convert, compress, strip EXIF) and text/JSON transforms together completely offline in your browser.",
+      keywords: [
+        "Uploadless",
+        "local workflows",
+        "tool chaining",
+        "batch image optimizer",
+        "strip exif offline",
+        "json base64 sha256",
+      ],
+      path: "/workflows",
+    };
+  }
+
   if (route === "/blog") {
     return buildBlogIndexSeo(publishedBlogPosts.length);
   }
