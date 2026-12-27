@@ -83,7 +83,7 @@ export default function FindReplace() {
 
   async function handleCopy() {
     if (!result.output) return;
-    await navigator.clipboard.writeText(result.output);
+    await void navigator.clipboard.writeText(result.output).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

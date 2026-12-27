@@ -38,7 +38,7 @@ export default function LoanCalculator() {
   function handleCopy() {
     if (!results) return;
     const text = `Loan EMI: $${results.emi.toFixed(2)}\nTotal Interest: $${results.totalInterest.toFixed(2)}\nTotal Payment: $${results.totalPayment.toFixed(2)}`;
-    navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

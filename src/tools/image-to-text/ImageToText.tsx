@@ -85,7 +85,7 @@ export default function ImageToText() {
 
   async function copyResult() {
     if (!combinedText) return;
-    await navigator.clipboard.writeText(combinedText);
+    await void navigator.clipboard.writeText(combinedText).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

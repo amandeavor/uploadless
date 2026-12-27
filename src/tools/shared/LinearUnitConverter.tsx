@@ -85,7 +85,7 @@ export function LinearUnitConverter({
   async function handleCopy() {
     if (!result || !hasValidAmount) return;
     const sentence = `${formatNumber(parsedAmount)} ${fromUnit.symbol} = ${result} ${toUnit.symbol}`;
-    await navigator.clipboard.writeText(sentence);
+    await void navigator.clipboard.writeText(sentence).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

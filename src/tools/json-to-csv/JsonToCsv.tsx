@@ -40,7 +40,7 @@ export default function JsonToCsv() {
   }, [input]);
 
   const copyCsv = () => {
-    void navigator.clipboard.writeText(result.csv);
+    void navigator.clipboard.writeText(result.csv).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

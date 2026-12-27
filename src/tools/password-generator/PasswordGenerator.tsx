@@ -64,7 +64,7 @@ export default function PasswordGenerator() {
   }
 
   function handleCopy() {
-    navigator.clipboard.writeText(password);
+    void navigator.clipboard.writeText(password).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

@@ -146,7 +146,7 @@ export default function PdfOcr() {
 
   async function handleCopy() {
     if (!resultText.trim()) return;
-    await navigator.clipboard.writeText(resultText);
+    await void navigator.clipboard.writeText(resultText).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   }

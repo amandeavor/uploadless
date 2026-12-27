@@ -125,7 +125,7 @@ export default function ColorPicker() {
   const hsl = useMemo(() => rgbToHsl(color), [color]);
 
   async function copyValue(label: string, value: string) {
-    await navigator.clipboard.writeText(value);
+    await void navigator.clipboard.writeText(value).catch(() => {});
     setCopied(label);
     setTimeout(() => setCopied(null), 1200);
   }

@@ -98,7 +98,7 @@ export default function ColorPaletteGenerator() {
   );
 
   const copyText = (text: string, id: string) => {
-    void navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text).catch(() => {});
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1500);
   };

@@ -37,7 +37,7 @@ export default function HmacGenerator() {
 
   const copy = () => {
     if (!digest) return;
-    void navigator.clipboard.writeText(digest);
+    void navigator.clipboard.writeText(digest).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

@@ -99,7 +99,7 @@ export default function Base64Encoder() {
     if (!output) return;
 
     try {
-      await navigator.clipboard.writeText(output);
+      await void navigator.clipboard.writeText(output).catch(() => {});
       setCopied(true);
 
       if (copyResetTimerRef.current !== null) {

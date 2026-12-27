@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "png-jpg-webp-heic-image-format-guide",
-    title: "PNG, JPG, WebP, and HEIC: Which Image Format Should You Use?",
+    title: "PNG, JPG, WebP & HEIC: Image Format Guide",
     description:
       "A practical guide to choosing the right image format for screenshots, photos, transparent graphics, web pages, and phone exports.",
     publishedAt: "2026-04-24",
@@ -132,7 +132,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "mobile-friendly-online-tools-gesture-checklist",
-    title: "Mobile-Friendly Online Tools: A Gesture and UX Checklist",
+    title: "Mobile-Friendly Online Tools: UX Checklist",
     description:
       "Design better mobile utility tools with touch-safe controls, visible loading states, reachable actions, and gesture-friendly work areas.",
     publishedAt: "2026-04-19",
@@ -166,7 +166,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "pdf-workflow-merge-split-compress-protect",
-    title: "A Simple PDF Workflow: Merge, Split, Compress, and Protect",
+    title: "PDF Workflow: Merge, Split, Compress & Protect",
     description:
       "Use a clean PDF workflow to combine files, remove unwanted pages, reduce size, and add password protection before sharing.",
     publishedAt: "2026-04-16",
@@ -235,7 +235,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "decode-jwt-and-generate-hashes-safely-in-the-browser",
-    title: "How to Decode JWTs and Generate SHA-256 / HMAC Hashes Safely",
+    title: "Decode JWTs & Generate SHA-256 Hashes Safely",
     description:
       "Stop pasting tokens and secrets into server-backed utilities. Learn how client-side Web Crypto hashing, HMAC signing, and local JWT inspection protect sensitive credentials.",
     publishedAt: "2026-12-27",
@@ -268,7 +268,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "convert-csv-json-yaml-without-uploading-data",
-    title: "Convert CSV, JSON, YAML & TypeScript Types Without Uploading Exports",
+    title: "Convert CSV, JSON & YAML Locally (No Uploads)",
     description:
       "A fast local workflow for turning spreadsheet exports into typed JSON, clean YAML configs, and diffable payloads—entirely inside your browser.",
     publishedAt: "2026-12-27",

@@ -222,13 +222,13 @@ Generated for AI and search consumption. Total tools: 108.
 
 ## Published Blog Posts
 - How to Compress a PDF Online Without Uploading It: https://getuploadless.vercel.app/blog/compress-pdf-online-without-uploading
-- PNG, JPG, WebP, and HEIC: Which Image Format Should You Use?: https://getuploadless.vercel.app/blog/png-jpg-webp-heic-image-format-guide
+- PNG, JPG, WebP & HEIC: Image Format Guide: https://getuploadless.vercel.app/blog/png-jpg-webp-heic-image-format-guide
 - Private Browser Tools vs Cloud Upload Tools: https://getuploadless.vercel.app/blog/private-browser-tools-vs-cloud-upload-tools
-- Mobile-Friendly Online Tools: A Gesture and UX Checklist: https://getuploadless.vercel.app/blog/mobile-friendly-online-tools-gesture-checklist
-- A Simple PDF Workflow: Merge, Split, Compress, and Protect: https://getuploadless.vercel.app/blog/pdf-workflow-merge-split-compress-protect
+- Mobile-Friendly Online Tools: UX Checklist: https://getuploadless.vercel.app/blog/mobile-friendly-online-tools-gesture-checklist
+- PDF Workflow: Merge, Split, Compress & Protect: https://getuploadless.vercel.app/blog/pdf-workflow-merge-split-compress-protect
 - Client-Side Tools SEO Playbook (2026): https://getuploadless.vercel.app/blog/client-side-tools-seo-playbook-2026
-- How to Decode JWTs and Generate SHA-256 / HMAC Hashes Safely: https://getuploadless.vercel.app/blog/decode-jwt-and-generate-hashes-safely-in-the-browser
-- Convert CSV, JSON, YAML & TypeScript Types Without Uploading Exports: https://getuploadless.vercel.app/blog/convert-csv-json-yaml-without-uploading-data
+- Decode JWTs & Generate SHA-256 Hashes Safely: https://getuploadless.vercel.app/blog/decode-jwt-and-generate-hashes-safely-in-the-browser
+- Convert CSV, JSON & YAML Locally (No Uploads): https://getuploadless.vercel.app/blog/convert-csv-json-yaml-without-uploading-data
 
 ## Canonical Guidance
 - Canonical host: https://getuploadless.vercel.app

@@ -41,7 +41,7 @@ export default function JsonFormatter() {
 
   function handleCopy() {
     if (!output) return;
-    navigator.clipboard.writeText(output);
+    void navigator.clipboard.writeText(output).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

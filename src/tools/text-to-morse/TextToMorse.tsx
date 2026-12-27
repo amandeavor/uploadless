@@ -39,7 +39,7 @@ export default function TextToMorse() {
   };
 
   const copy = () => {
-    void navigator.clipboard.writeText(output);
+    void navigator.clipboard.writeText(output).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

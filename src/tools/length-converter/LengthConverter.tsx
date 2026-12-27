@@ -40,9 +40,9 @@ export default function LengthConverter() {
 
   function handleCopy() {
     if (!result) return;
-    navigator.clipboard.writeText(
+    void navigator.clipboard.writeText(
       `${value} ${units[fromIdx].label} = ${result} ${units[toIdx].label}`,
-    );
+    ).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

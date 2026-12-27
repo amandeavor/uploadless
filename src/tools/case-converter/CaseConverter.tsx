@@ -8,7 +8,7 @@ export default function CaseConverter() {
 
   function handleCopy() {
     if (!text) return;
-    navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

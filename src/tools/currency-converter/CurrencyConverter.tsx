@@ -211,7 +211,7 @@ export default function CurrencyConverter() {
     const text = `${formatMoney(numericAmount, fromCurrency)} = ${formatMoney(conversion.converted, toCurrency)} (1 ${fromCurrency} = ${conversion.oneFromTo.toFixed(6)} ${toCurrency})`;
 
     try {
-      await navigator.clipboard.writeText(text);
+      await void navigator.clipboard.writeText(text).catch(() => {});
       setCopied(true);
 
       if (copyResetTimerRef.current !== null) {

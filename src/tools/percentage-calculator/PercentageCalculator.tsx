@@ -57,7 +57,7 @@ export default function PercentageCalculator() {
 
   function handleCopy() {
     if (!result) return;
-    navigator.clipboard.writeText(`${result.label} = ${result.value}`);
+    void navigator.clipboard.writeText(`${result.label} = ${result.value}`).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

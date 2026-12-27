@@ -68,7 +68,7 @@ export default function RemoveDuplicates() {
 
   async function handleCopy() {
     if (!processed.output) return;
-    await navigator.clipboard.writeText(processed.output);
+    await void navigator.clipboard.writeText(processed.output).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

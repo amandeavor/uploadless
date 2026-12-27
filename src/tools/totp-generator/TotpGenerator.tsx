@@ -67,7 +67,7 @@ export default function TotpGenerator() {
 
   const copy = () => {
     if (code === "------") return;
-    void navigator.clipboard.writeText(code);
+    void navigator.clipboard.writeText(code).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

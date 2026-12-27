@@ -37,7 +37,7 @@ export default function WordCounter() {
 
   function handleCopy() {
     const summary = `Words: ${stats.words}\nCharacters: ${stats.characters}\nCharacters (no spaces): ${stats.charactersNoSpaces}\nSentences: ${stats.sentences}\nParagraphs: ${stats.paragraphs}\nReading Time: ${stats.readingTime}`;
-    navigator.clipboard.writeText(summary);
+    void navigator.clipboard.writeText(summary).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

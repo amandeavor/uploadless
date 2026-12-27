@@ -48,7 +48,7 @@ export default function SvgOptimizer() {
   const savings = originalBytes > 0 ? Math.max(0, ((originalBytes - optimizedBytes) / originalBytes) * 100) : 0;
 
   const handleCopy = () => {
-    void navigator.clipboard.writeText(output);
+    void navigator.clipboard.writeText(output).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

@@ -98,9 +98,9 @@ export default function BmiCalculator() {
 
   function handleCopy() {
     if (!result) return;
-    navigator.clipboard.writeText(
+    void navigator.clipboard.writeText(
       `BMI: ${result.bmi}\nCategory: ${result.category}`,
-    );
+    ).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

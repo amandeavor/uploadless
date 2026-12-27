@@ -111,7 +111,7 @@ export default function JsonToYaml() {
   };
 
   const copyOutput = () => {
-    void navigator.clipboard.writeText(result.text);
+    void navigator.clipboard.writeText(result.text).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };
