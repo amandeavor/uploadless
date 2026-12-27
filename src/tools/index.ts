@@ -78,6 +78,36 @@ const registry: Record<string, React.LazyExoticComponent<ComponentType>> = {
   "audio-compressor": lazy(() => import("./audio-compressor/AudioCompressor")),
   "mp3-to-wav": lazy(() => import("./mp3-to-wav/Mp3ToWav")),
   "audio-speed-changer": lazy(() => import("./audio-speed-changer/AudioSpeedChanger")),
+  // Design & CSS
+  "css-gradient-generator": lazy(() => import("./css-gradient-generator/CssGradientGenerator")),
+  "box-shadow-generator": lazy(() => import("./box-shadow-generator/BoxShadowGenerator")),
+  "glassmorphism-generator": lazy(() => import("./glassmorphism-generator/GlassmorphismGenerator")),
+  "wcag-contrast-checker": lazy(() => import("./wcag-contrast-checker/WcagContrastChecker")),
+  // Data & Formats
+  "csv-to-json": lazy(() => import("./csv-to-json/CsvToJson")),
+  "json-diff": lazy(() => import("./json-diff/JsonDiff")),
+  "tsv-to-csv": lazy(() => import("./tsv-to-csv/TsvToCsv")),
+  "json-to-types": lazy(() => import("./json-to-types/JsonToTypes")),
+  // Text & Writing
+  "markdown-previewer": lazy(() => import("./markdown-previewer/MarkdownPreviewer")),
+  "text-diff": lazy(() => import("./text-diff/TextDiff")),
+  "slug-generator": lazy(() => import("./slug-generator/SlugGenerator")),
+  "lorem-ipsum-generator": lazy(() => import("./lorem-ipsum-generator/LoremIpsumGenerator")),
+  // Security & Crypto
+  "hash-generator": lazy(() => import("./hash-generator/HashGenerator")),
+  "uuid-generator": lazy(() => import("./uuid-generator/UuidGenerator")),
+  "jwt-decoder": lazy(() => import("./jwt-decoder/JwtDecoder")),
+  "passphrase-generator": lazy(() => import("./passphrase-generator/PassphraseGenerator")),
+  // Business & Finance
+  "profit-margin-calculator": lazy(() => import("./profit-margin-calculator/ProfitMarginCalculator")),
+  "sip-calculator": lazy(() => import("./sip-calculator/SipCalculator")),
+  "gst-calculator": lazy(() => import("./gst-calculator/GstCalculator")),
+  "roi-calculator": lazy(() => import("./roi-calculator/RoiCalculator")),
+  // Dev Utilities
+  "timestamp-converter": lazy(() => import("./timestamp-converter/TimestampConverter")),
+  "url-parser": lazy(() => import("./url-parser/UrlParser")),
+  "cidr-calculator": lazy(() => import("./cidr-calculator/CidrCalculator")),
+  "cron-explainer": lazy(() => import("./cron-explainer/CronExplainer")),
 };
 
 export function getToolComponent(

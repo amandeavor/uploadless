@@ -56,6 +56,48 @@ const CATEGORY_TONES: Record<string, CategoryTone> = {
     textClass: "text-[#604a37] dark:text-[#c7b09a]",
     dotColor: "#b49a81",
   },
+  "design-css": {
+    badgeClass:
+      "border-[#a84b62]/25 bg-[#a84b62]/10 text-[#923c52] dark:border-[#d98499]/28 dark:bg-[#d98499]/12 dark:text-[#e39db0]",
+    accentLine: "via-[#d98499]",
+    textClass: "text-[#923c52] dark:text-[#e39db0]",
+    dotColor: "#d98499",
+  },
+  "data-formats": {
+    badgeClass:
+      "border-[#2f6f73]/25 bg-[#2f6f73]/10 text-[#265c60] dark:border-[#6cb2b6]/28 dark:bg-[#6cb2b6]/12 dark:text-[#87c4c7]",
+    accentLine: "via-[#6cb2b6]",
+    textClass: "text-[#265c60] dark:text-[#87c4c7]",
+    dotColor: "#6cb2b6",
+  },
+  "text-writing": {
+    badgeClass:
+      "border-[#6b5070]/25 bg-[#6b5070]/10 text-[#5b4160] dark:border-[#ad8fb3]/28 dark:bg-[#ad8fb3]/12 dark:text-[#c2a8c7]",
+    accentLine: "via-[#ad8fb3]",
+    textClass: "text-[#5b4160] dark:text-[#c2a8c7]",
+    dotColor: "#ad8fb3",
+  },
+  "security-crypto": {
+    badgeClass:
+      "border-[#32634e]/25 bg-[#32634e]/10 text-[#28513f] dark:border-[#63a88b]/28 dark:bg-[#63a88b]/12 dark:text-[#7dbda2]",
+    accentLine: "via-[#63a88b]",
+    textClass: "text-[#28513f] dark:text-[#7dbda2]",
+    dotColor: "#63a88b",
+  },
+  "business-finance": {
+    badgeClass:
+      "border-[#8f6219]/25 bg-[#8f6219]/10 text-[#785112] dark:border-[#d6a354]/28 dark:bg-[#d6a354]/12 dark:text-[#e1b773]",
+    accentLine: "via-[#d6a354]",
+    textClass: "text-[#785112] dark:text-[#e1b773]",
+    dotColor: "#d6a354",
+  },
+  "developer-utilities": {
+    badgeClass:
+      "border-[#3e5b73]/25 bg-[#3e5b73]/10 text-[#334c61] dark:border-[#84a6c2]/28 dark:bg-[#84a6c2]/12 dark:text-[#9cb9d1]",
+    accentLine: "via-[#84a6c2]",
+    textClass: "text-[#334c61] dark:text-[#9cb9d1]",
+    dotColor: "#84a6c2",
+  },
 };
 
 export function getCategoryTone(categoryId: string): CategoryTone {

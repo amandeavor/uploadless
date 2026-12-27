@@ -5,6 +5,12 @@ import {
   Ruler,
   Calculator,
   Code,
+  Palette,
+  Database,
+  PenLine,
+  Shield,
+  Briefcase,
+  Terminal,
 } from "lucide-react";
 import type { Category } from "../types";
 import { tools } from "./tools";
@@ -63,6 +69,54 @@ export const categories: Category[] = [
     icon: Code,
     path: "/category/developer-text-tools",
     toolCount: toolCountByCategory["developer-text-tools"] ?? 0,
+  },
+  {
+    id: "design-css",
+    name: "Design & CSS",
+    description: "Gradients, shadows, glassmorphism, and WCAG color contrast tools",
+    icon: Palette,
+    path: "/category/design-css",
+    toolCount: toolCountByCategory["design-css"] ?? 0,
+  },
+  {
+    id: "data-formats",
+    name: "Data & Formats",
+    description: "CSV, TSV, JSON diffs, and TypeScript interface generators",
+    icon: Database,
+    path: "/category/data-formats",
+    toolCount: toolCountByCategory["data-formats"] ?? 0,
+  },
+  {
+    id: "text-writing",
+    name: "Text & Writing",
+    description: "Markdown editor, text diff, slug generator, and placeholder copy",
+    icon: PenLine,
+    path: "/category/text-writing",
+    toolCount: toolCountByCategory["text-writing"] ?? 0,
+  },
+  {
+    id: "security-crypto",
+    name: "Security & Crypto",
+    description: "SHA hashes, UUID batches, JWT inspector, and passphrases",
+    icon: Shield,
+    path: "/category/security-crypto",
+    toolCount: toolCountByCategory["security-crypto"] ?? 0,
+  },
+  {
+    id: "business-finance",
+    name: "Business & Finance",
+    description: "Margin, SIP, GST/tax, and ROI/CAGR financial calculators",
+    icon: Briefcase,
+    path: "/category/business-finance",
+    toolCount: toolCountByCategory["business-finance"] ?? 0,
+  },
+  {
+    id: "developer-utilities",
+    name: "Dev Utilities",
+    description: "Timestamps, URL parser, CIDR subnet math, and cron explainer",
+    icon: Terminal,
+    path: "/category/developer-utilities",
+    toolCount: toolCountByCategory["developer-utilities"] ?? 0,
   },
 ];
 
