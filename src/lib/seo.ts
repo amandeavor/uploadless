@@ -22,7 +22,7 @@ export interface SeoMetadata {
 }
 
 const BASE_KEYWORDS = [
-  "ObsidianKit",
+  "Uploadless",
   "free online tools",
   "client-side tools",
   "private browser tools",
@@ -443,7 +443,7 @@ export function buildNotFoundSeo(path: string): SeoMetadata {
   return {
     title: `404 - Page Not Found | ${SITE_NAME}`,
     description: trimMetaDescription(
-      "The page you requested could not be found. Explore ObsidianKit's free client-side tools instead.",
+      "The page you requested could not be found. Explore Uploadless's free client-side tools instead.",
     ),
     keywords: dedupeKeywords([...BASE_KEYWORDS, "404", "page not found"]),
     path: normalizedPath,

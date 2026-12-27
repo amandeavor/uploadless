@@ -30,7 +30,7 @@ function normalizeSiteUrl(value: string | undefined): string {
   }
 }
 
-export const SITE_NAME = "ObsidianKit";
+export const SITE_NAME = "Uploadless";
 export const SITE_TAGLINE = "Fast, private, browser-based tools that run entirely on your device.";
 export const SITE_LOCALE = "en";
 export const SITE_URL = normalizeSiteUrl(runtimeEnv.VITE_SITE_URL ?? runtimeEnv.SITE_URL);

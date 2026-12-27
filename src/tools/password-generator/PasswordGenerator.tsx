@@ -35,18 +35,26 @@ export default function PasswordGenerator() {
   const [symbols, setSymbols] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  const generate = useCallback((): string => {
-    let chars = "";
-    if (uppercase) chars += CHAR_SETS.uppercase;
-    if (lowercase) chars += CHAR_SETS.lowercase;
-    if (numbers) chars += CHAR_SETS.numbers;
-    if (symbols) chars += CHAR_SETS.symbols;
-    if (!chars) chars = CHAR_SETS.lowercase;
+  const generateWith = useCallback(
+    (opts: { length: number; uppercase: boolean; lowercase: boolean; numbers: boolean; symbols: boolean }): string => {
+      let chars = "";
+      if (opts.uppercase) chars += CHAR_SETS.uppercase;
+      if (opts.lowercase) chars += CHAR_SETS.lowercase;
+      if (opts.numbers) chars += CHAR_SETS.numbers;
+      if (opts.symbols) chars += CHAR_SETS.symbols;
+      if (!chars) chars = CHAR_SETS.lowercase;
 
-    const array = new Uint32Array(length);
-    crypto.getRandomValues(array);
-    return Array.from(array, (n) => chars[n % chars.length]).join("");
-  }, [length, uppercase, lowercase, numbers, symbols]);
+      const array = new Uint32Array(opts.length);
+      crypto.getRandomValues(array);
+      return Array.from(array, (n) => chars[n % chars.length]).join("");
+    },
+    [],
+  );
+
+  const generate = useCallback(
+    () => generateWith({ length, uppercase, lowercase, numbers, symbols }),
+    [generateWith, length, uppercase, lowercase, numbers, symbols],
+  );
 
   const [password, setPassword] = useState(() => generate());
 
@@ -64,10 +72,10 @@ export default function PasswordGenerator() {
   const strength = getStrength(password);
 
   const toggles = [
-    { label: "Uppercase (A–Z)", checked: uppercase, set: setUppercase },
-    { label: "Lowercase (a–z)", checked: lowercase, set: setLowercase },
-    { label: "Numbers (0–9)", checked: numbers, set: setNumbers },
-    { label: "Symbols (!@#$)", checked: symbols, set: setSymbols },
+    { key: "uppercase" as const, label: "Uppercase (A–Z)", checked: uppercase, set: setUppercase },
+    { key: "lowercase" as const, label: "Lowercase (a–z)", checked: lowercase, set: setLowercase },
+    { key: "numbers" as const, label: "Numbers (0–9)", checked: numbers, set: setNumbers },
+    { key: "symbols" as const, label: "Symbols (!@#$)", checked: symbols, set: setSymbols },
   ];
 
   return (
@@ -168,9 +176,11 @@ export default function PasswordGenerator() {
                 role="switch"
                 aria-checked={t.checked}
                 onClick={() => {
-                  t.set(!t.checked);
-                  // Defer regeneration to next tick so state is updated
-                  setTimeout(regenerate, 0);
+                  const next = !t.checked;
+                  t.set(next);
+                  const nextOpts = { length, uppercase, lowercase, numbers, symbols, [t.key]: next };
+                  setPassword(generateWith(nextOpts));
+                  setCopied(false);
                 }}
                 className={`relative h-6 w-11 rounded-full transition-colors duration-200 cursor-pointer ${
                   t.checked

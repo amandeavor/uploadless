@@ -18,7 +18,7 @@ export default function PercentageCalculator() {
   function calculate() {
     const numA = parseFloat(a);
     const numB = parseFloat(b);
-    if (isNaN(numA) || isNaN(numB)) return;
+    if (!Number.isFinite(numA) || !Number.isFinite(numB)) return;
 
     let res: CalcResult;
 

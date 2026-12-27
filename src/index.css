@@ -1,47 +1,63 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Design Tokens ── */
+/* ── Design Tokens — Warm Obsidian & Terracotta Editorial System ── */
 @theme {
-  --color-bg-primary: #0a0a0a;
-  --color-bg-secondary: #111111;
-  --color-bg-card: #171717;
-  --color-bg-card-hover: #1f1f1f;
-  --color-bg-input: #141414;
-  --color-border-primary: #272727;
-  --color-border-hover: #343434;
-  --color-text-primary: #f2f2f2;
-  --color-text-secondary: #b7b7b7;
-  --color-text-muted: #858585;
-  --color-accent: #ececec;
+  --color-bg-primary: #0c0c0b;
+  --color-bg-secondary: #131311;
+  --color-bg-card: #181715;
+  --color-bg-card-hover: #21201d;
+  --color-bg-input: #141311;
+  --color-border-primary: #2a2824;
+  --color-border-hover: #3d3933;
+  --color-text-primary: #f4f1ea;
+  --color-text-secondary: #beb8ad;
+  --color-text-muted: #8b857a;
+  --color-accent: #f4f1ea;
+
+  /* Signature editorial accents (zero neon, zero glow) */
+  --color-accent-brand: #d46a4a;
+  --color-accent-brand-hover: #df7d5f;
+  --color-accent-soft: rgba(212, 106, 74, 0.13);
+  --color-accent-soft-border: rgba(212, 106, 74, 0.30);
+  --color-sage: #6fb092;
+  --color-sage-soft: rgba(111, 176, 146, 0.12);
 
   /* Light mode overrides applied via CSS variables */
-  --color-light-bg-primary: #fafafa;
-  --color-light-bg-secondary: #f5f5f5;
-  --color-light-bg-card: #ffffff;
-  --color-light-bg-card-hover: #f0f0f0;
-  --color-light-bg-input: #f5f5f5;
-  --color-light-border-primary: #e5e5e5;
-  --color-light-border-hover: #d4d4d4;
-  --color-light-text-primary: #0a0a0a;
-  --color-light-text-secondary: #525252;
-  --color-light-text-muted: #a3a3a3;
-  --color-light-accent: #262626;
+  --color-light-bg-primary: #f5f2eb;
+  --color-light-bg-secondary: #ede8de;
+  --color-light-bg-card: #fcfaf6;
+  --color-light-bg-card-hover: #f3eee5;
+  --color-light-bg-input: #f2ede3;
+  --color-light-border-primary: #ded8cc;
+  --color-light-border-hover: #c5bdb0;
+  --color-light-text-primary: #171512;
+  --color-light-text-secondary: #4e4941;
+  --color-light-text-muted: #7b746a;
+  --color-light-accent: #171512;
+  --color-light-accent-brand: #b64e32;
+  --color-light-accent-brand-hover: #9f4128;
+  --color-light-accent-soft: rgba(182, 78, 50, 0.10);
+  --color-light-accent-soft-border: rgba(182, 78, 50, 0.28);
+  --color-light-sage: #356b54;
+  --color-light-sage-soft: rgba(53, 107, 84, 0.10);
 
-  --glass-bg: rgba(20, 20, 20, 0.62);
-  --glass-bg-hover: rgba(31, 31, 31, 0.78);
-  --glass-bg-elevated: rgba(16, 16, 16, 0.84);
-  --glass-border: rgba(242, 242, 242, 0.14);
-  --glass-nav: rgba(10, 10, 10, 0.84);
+  --glass-bg: rgba(24, 23, 21, 0.72);
+  --glass-bg-hover: rgba(33, 32, 29, 0.84);
+  --glass-bg-elevated: rgba(19, 19, 17, 0.90);
+  --glass-border: rgba(244, 241, 234, 0.12);
+  --glass-nav: rgba(12, 12, 11, 0.86);
 
-  --color-light-cream: #f8f7f4;
-  --glass-light-bg: rgba(255, 255, 255, 0.62);
-  --glass-light-bg-hover: rgba(255, 255, 255, 0.8);
-  --glass-light-bg-elevated: rgba(255, 255, 255, 0.9);
-  --glass-light-border: rgba(10, 10, 10, 0.12);
-  --glass-light-nav: rgba(248, 247, 244, 0.76);
+  --color-light-cream: #f5f2eb;
+  --glass-light-bg: rgba(252, 250, 246, 0.74);
+  --glass-light-bg-hover: rgba(252, 250, 246, 0.90);
+  --glass-light-bg-elevated: rgba(252, 250, 246, 0.96);
+  --glass-light-border: rgba(23, 21, 18, 0.10);
+  --glass-light-nav: rgba(245, 242, 235, 0.84);
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-mono: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   --motion-duration-fast: 150ms;
   --motion-duration-enter: 180ms;
@@ -222,6 +238,12 @@ html.light {
   --color-text-secondary: var(--color-light-text-secondary);
   --color-text-muted: var(--color-light-text-muted);
   --color-accent: var(--color-light-accent);
+  --color-accent-brand: var(--color-light-accent-brand);
+  --color-accent-brand-hover: var(--color-light-accent-brand-hover);
+  --color-accent-soft: var(--color-light-accent-soft);
+  --color-accent-soft-border: var(--color-light-accent-soft-border);
+  --color-sage: var(--color-light-sage);
+  --color-sage-soft: var(--color-light-sage-soft);
 
   --glass-bg: var(--glass-light-bg);
   --glass-bg-hover: var(--glass-light-bg-hover);

@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Grid2x2, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, Star, X } from "lucide-react";
 import { AdSlot } from "@/components/monetization/AdSlot";
 import { SeoHead } from "@/components/seo/SeoHead";
-import { ToolCard } from "@/components/ui/ToolCard";
 import { categories } from "@/data/categories";
 import { getToolsByCategory, tools } from "@/data/tools";
+import { getCategoryTone } from "@/lib/categoryTheme";
 import { buildToolsIndexSeo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { useToolHistoryStore } from "@/stores/toolHistoryStore";
 
 export function ToolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryParam = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(queryParam);
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const favorites = useToolHistoryStore((state) => state.favorites);
+  const toggleFavorite = useToolHistoryStore((state) => state.toggleFavorite);
   const seoMetadata = buildToolsIndexSeo(tools, categories);
 
   useEffect(() => {
@@ -28,6 +33,7 @@ export function ToolsPage() {
     const term = query.trim().toLowerCase();
 
     return categories
+      .filter((category) => activeCategory === "all" || category.id === activeCategory)
       .map((category) => {
         const categoryTools = getToolsByCategory(category.id);
         const filteredTools = term
@@ -43,7 +49,7 @@ export function ToolsPage() {
         };
       })
       .filter((group) => group.tools.length > 0);
-  }, [query]);
+  }, [query, activeCategory]);
 
   const visibleToolCount = groupedTools.reduce((sum, group) => sum + group.tools.length, 0);
 
@@ -51,126 +57,230 @@ export function ToolsPage() {
     <>
       <SeoHead metadata={seoMetadata} />
 
-      <div className="relative mx-auto max-w-7xl py-7 pl-[max(1rem,var(--safe-area-left))] pr-[max(1rem,var(--safe-area-right))] sm:px-6 sm:py-9 lg:px-8 lg:py-12">
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 bg-[radial-gradient(circle_at_top,rgba(161,161,170,0.12),transparent_72%)] sm:h-56" />
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:px-10">
+        {/* Editorial Header */}
+        <header>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+            Full Index · {tools.length} Local Tools ·{" "}
+            <span className="text-[var(--color-sage)]">Zero Uploads</span>
+          </p>
 
-        <nav aria-label="Breadcrumb" className="mb-2">
-          <ol className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-            <li>
-              <Link
-                to="/"
-                className="transition-colors duration-200 md:hover:text-[var(--color-text-primary)]"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-[var(--color-border-hover)]">/</li>
-            <li className="font-medium text-[var(--color-text-secondary)]" aria-current="page">
-              All Tools
-            </li>
-          </ol>
-        </nav>
-
-        <header className="mt-3 rounded-3xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:p-7 lg:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-secondary)]">
-                <Grid2x2 className="h-3 w-3" />
-                Tool Directory
-              </div>
-
-              <h1 className="text-2xl font-black tracking-tight text-[var(--color-text-primary)] sm:text-4xl lg:text-5xl">
-                All ObsidianKit Tools
+          <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="home-hero-serif text-balance text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+                Every tool,{" "}
+                <em className="italic text-[var(--color-accent-brand)]">indexed.</em>
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
-                Search every private, browser-based utility in one place: PDF tools, image tools,
-                media converters, calculators, unit converters, and developer workflows.
+              <p className="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+                Browse or filter every client-side utility across {categories.length} domains.
+                Nothing leaves your browser.
               </p>
             </div>
 
-            <div className="grid w-full grid-cols-2 gap-3 sm:w-auto">
-              <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3.5 py-2.5 text-left">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                  Total
-                </p>
-                <p className="mt-0.5 text-xl font-extrabold text-[var(--color-text-primary)]">
-                  {tools.length}
-                </p>
-              </div>
-              <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3.5 py-2.5 text-left">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                  Showing
-                </p>
-                <p className="mt-0.5 text-xl font-extrabold text-[var(--color-text-primary)]">
-                  {visibleToolCount}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 rounded-xl bg-[var(--color-bg-primary)] p-2 sm:mt-6">
-            <label className="flex items-center gap-3 px-3" htmlFor="all-tool-search">
-              <Search className="h-4 w-4 text-[var(--color-text-muted)]" />
+            {/* Clean inline search input */}
+            <label
+              htmlFor="all-tool-search"
+              className="flex h-11 w-full items-center gap-2.5 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3.5 transition-colors focus-within:border-[var(--color-border-hover)] lg:max-w-xs"
+            >
+              <Search className="h-4 w-4 shrink-0 text-[var(--color-accent-brand)]" />
               <input
                 id="all-tool-search"
                 type="search"
-                aria-label="Search all ObsidianKit tools"
+                aria-label="Search all Uploadless tools"
                 value={query}
                 onChange={(event) => updateQuery(event.target.value)}
-                placeholder="Search all tools..."
-                className="searchbar-input w-full bg-transparent py-2 text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)]"
+                placeholder="Filter by name or format..."
+                className="w-full bg-transparent text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)]"
               />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => updateQuery("")}
+                  aria-label="Clear search"
+                  className="rounded p-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : null}
             </label>
+          </div>
+
+          {/* Underline category tabs */}
+          <div className="mt-9 flex items-center justify-between gap-4 border-b border-[var(--color-border-primary)]">
+            <div
+              role="tablist"
+              aria-label="Filter index by category"
+              className="flex items-center gap-1 overflow-x-auto pb-px"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === "all"}
+                onClick={() => setActiveCategory("all")}
+                className={cn(
+                  "shrink-0 border-b-2 px-3 py-2.5 text-[13px] font-semibold transition-colors",
+                  activeCategory === "all"
+                    ? "border-[var(--color-accent-brand)] text-[var(--color-text-primary)]"
+                    : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",
+                )}
+              >
+                All
+                <span className="ml-1.5 font-mono text-[10px] opacity-70">{tools.length}</span>
+              </button>
+
+              {categories.map((cat) => {
+                const isSelected = activeCategory === cat.id;
+                const tone = getCategoryTone(cat.id);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors",
+                      isSelected
+                        ? "border-[var(--color-accent-brand)] font-semibold text-[var(--color-text-primary)]"
+                        : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",
+                    )}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: tone.dotColor }}
+                      aria-hidden="true"
+                    />
+                    {cat.name.replace("Unit Converters", "Units").replace(" Tools", "")}
+                    <span className="font-mono text-[10px] opacity-65">{cat.toolCount}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="hidden shrink-0 pb-2.5 font-mono text-[11px] text-[var(--color-text-muted)] sm:inline">
+              {visibleToolCount} showing
+            </span>
           </div>
         </header>
 
+        {/* Results */}
         {groupedTools.length === 0 ? (
-          <section className="mt-7 rounded-3xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-10 text-center">
-            <p className="text-base font-semibold text-[var(--color-text-primary)]">
-              No tools matched your search.
+          <section className="py-20 text-center">
+            <p className="home-section-serif text-2xl text-[var(--color-text-primary)]">
+              No tools matched “{query}”
             </p>
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-              Try a shorter keyword or browse the categories below.
+              Try a shorter keyword or clear the filter to browse everything.
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                updateQuery("");
+                setActiveCategory("all");
+              }}
+              className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-4 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+            >
+              Reset filters
+            </button>
           </section>
         ) : (
-          <div className="mt-8 space-y-10">
+          <div className="mt-12 space-y-14">
             {groupedTools.map(({ category, tools: categoryTools }) => {
-              const Icon = category.icon;
+              const tone = getCategoryTone(category.id);
 
               return (
                 <section key={category.id} aria-labelledby={`${category.id}-heading`}>
-                  <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)]">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <h2
-                          id={`${category.id}-heading`}
-                          className="text-xl font-bold tracking-tight text-[var(--color-text-primary)]"
-                        >
-                          {category.name}
-                        </h2>
-                        <p className="text-sm text-[var(--color-text-muted)]">
-                          {categoryTools.length} tool{categoryTools.length === 1 ? "" : "s"}
-                        </p>
-                      </div>
+                  <div className="mb-5 flex items-baseline justify-between gap-4">
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        className="h-2 w-2 self-center rounded-full"
+                        style={{ backgroundColor: tone.dotColor }}
+                        aria-hidden="true"
+                      />
+                      <h2
+                        id={`${category.id}-heading`}
+                        className="home-section-serif text-2xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] sm:text-[1.85rem]"
+                      >
+                        {category.name}
+                      </h2>
+                      <span className="font-mono text-xs text-[var(--color-text-muted)]">
+                        {String(categoryTools.length).padStart(2, "0")}
+                      </span>
                     </div>
 
                     <Link
                       to={category.path}
-                      className="mobile-tap-feedback inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-text-secondary)] transition-colors active:scale-[0.99] md:hover:text-[var(--color-text-primary)]"
+                      className="group inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent-brand)]"
                     >
-                      View category
-                      <ArrowRight className="h-4 w-4" />
+                      Open category
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform md:group-hover:translate-x-0.5" />
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-                    {categoryTools.map((tool) => (
-                      <ToolCard key={tool.id} tool={tool} />
-                    ))}
+                  {/* Architectural hairline grid */}
+                  <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-border-primary)] sm:grid-cols-2 lg:grid-cols-3">
+                    {categoryTools.map((tool) => {
+                      const Icon = tool.icon;
+                      const pinned = favorites.includes(tool.id);
+
+                      return (
+                        <Link
+                          key={tool.id}
+                          id={`tool-${tool.id}`}
+                          to={tool.path}
+                          className="group flex flex-col justify-between bg-[var(--color-bg-card)] p-5 transition-colors hover:bg-[var(--color-bg-card-hover)]"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-3">
+                              <div
+                                className={cn(
+                                  "flex h-9 w-9 items-center justify-center rounded-lg border",
+                                  tone.badgeClass,
+                                )}
+                              >
+                                <Icon className="h-4 w-4" />
+                              </div>
+
+                              <button
+                                type="button"
+                                aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                                aria-pressed={pinned}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  toggleFavorite(tool.id);
+                                }}
+                                className={cn(
+                                  "rounded-md p-1.5 transition-colors",
+                                  pinned
+                                    ? "text-[var(--color-accent-brand)]"
+                                    : "text-[var(--color-text-muted)] opacity-0 hover:text-[var(--color-text-primary)] group-hover:opacity-100 focus:opacity-100",
+                                )}
+                              >
+                                <Star
+                                  className="h-3.5 w-3.5"
+                                  fill={pinned ? "currentColor" : "none"}
+                                />
+                              </button>
+                            </div>
+
+                            <h3 className="mt-4 text-[15px] font-bold tracking-[-0.01em] text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent-brand)]">
+                              {tool.name}
+                            </h3>
+                            <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+                              {tool.description}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                              Local
+                            </span>
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-accent-brand)]" />
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </section>
               );
@@ -178,7 +288,7 @@ export function ToolsPage() {
           </div>
         )}
 
-        <section className="mt-8 sm:mt-10">
+        <section className="mt-14">
           <AdSlot />
         </section>
       </div>

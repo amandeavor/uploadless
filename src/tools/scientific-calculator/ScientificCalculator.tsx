@@ -50,7 +50,6 @@ function factorial(n: number): number {
 function tokenizeExpression(rawExpression: string): Token[] {
   const expression = rawExpression
     .replace(/\u00f7/g, "/")
-    .replace(/\u00d7/g, "*")
     .replace(/\u00d7/g, "*");
 
   const tokens: Token[] = [];
@@ -396,7 +395,7 @@ function evaluateExpression(rawExpression: string, angleMode: AngleMode): number
     throw new Error("Result is not finite.");
   }
 
-  return result;
+  return Math.abs(result) < 1e-12 ? 0 : result;
 }
 
 function formatResult(value: number) {
@@ -488,6 +487,12 @@ export default function ScientificCalculator() {
             type="text"
             value={expression}
             onChange={(event) => setExpression(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                calculate();
+              }
+            }}
             placeholder="Enter expression, for example sin(45)+sqrt(16)"
             className="w-full bg-transparent text-sm text-[var(--color-text-primary)] outline-none"
           />

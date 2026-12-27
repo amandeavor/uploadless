@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpenText, CalendarDays } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { publishedBlogPosts } from "@/data/blogPosts";
 import { buildBlogIndexSeo } from "@/lib/seo";
@@ -11,85 +11,80 @@ export function BlogPage() {
     <>
       <SeoHead metadata={seoMetadata} />
 
-      <div className="mx-auto max-w-5xl py-8 pl-[max(1rem,var(--safe-area-left))] pr-[max(1rem,var(--safe-area-right))] sm:px-6 sm:py-10 lg:px-8">
-        <header className="rounded-3xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6 sm:p-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-            <BookOpenText className="h-3.5 w-3.5" />
-            ObsidianKit Blog
-          </div>
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:px-10">
+        {/* Editorial Header */}
+        <header className="max-w-3xl">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+            Field Notes · {publishedBlogPosts.length} Guide{publishedBlogPosts.length === 1 ? "" : "s"}
+          </p>
 
-          <h1 className="mt-4 text-2xl font-black tracking-tight text-[var(--color-text-primary)] sm:text-4xl">
-            SEO, performance, and tool-growth playbooks
+          <h1 className="home-hero-serif mt-4 text-balance text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+            Notes on{" "}
+            <em className="italic text-[var(--color-accent-brand)]">private</em>{" "}
+            utility software.
           </h1>
 
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
-            Tactical guides for building and scaling privacy-first utility websites.
-            New playbooks cover ranking strategy, product UX, and monetization without
-            sacrificing user trust.
+          <p className="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+            Practical playbooks on browser-side performance, clean tool UX, search
+            discoverability, and shipping software that respects user files.
           </p>
         </header>
 
-        <section className="mt-7 sm:mt-9">
+        {/* Hairline Editorial Article Index */}
+        <section className="mt-12 border-t border-[var(--color-border-primary)] sm:mt-16">
           {publishedBlogPosts.length === 0 ? (
-            <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6 text-sm text-[var(--color-text-secondary)]">
-              Blog publishing pipeline is ready. Add entries to
-              <span className="font-semibold text-[var(--color-text-primary)]"> src/data/blogPosts.ts</span>
-              to publish new posts automatically.
+            <div className="py-16 text-sm text-[var(--color-text-secondary)]">
+              No notes published yet. Add entries to{" "}
+              <span className="font-semibold text-[var(--color-text-primary)]">
+                src/data/blogPosts.ts
+              </span>{" "}
+              to publish automatically.
             </div>
           ) : (
-            <div className="grid gap-4">
-              {publishedBlogPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:p-6"
-                >
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      {post.publishedAt}
-                    </span>
-                    <span>/</span>
-                    <span>{post.readingMinutes} min read</span>
-                    <span>/</span>
-                    <span>By {post.author}</span>
-                    {post.updatedAt ? (
-                      <>
-                        <span>/</span>
-                        <span>Updated {post.updatedAt}</span>
-                      </>
-                    ) : null}
-                  </div>
-
-                  <h2 className="mt-3 text-xl font-bold tracking-tight text-[var(--color-text-primary)]">
-                    <Link
-                      to={`/blog/${post.slug}`}
-                      className="mobile-tap-feedback transition-colors active:scale-[0.99] md:hover:text-[var(--color-text-secondary)]"
-                    >
-                      {post.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {post.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-2.5 py-1 text-[11px] text-[var(--color-text-muted)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
+            <div className="divide-y divide-[var(--color-border-primary)] border-b border-[var(--color-border-primary)]">
+              {publishedBlogPosts.map((post, index) => (
+                <article key={post.slug}>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="mobile-tap-feedback mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)] transition-colors active:scale-[0.99] md:hover:text-[var(--color-text-secondary)]"
+                    className="group grid grid-cols-1 gap-4 py-8 transition-colors sm:py-10 md:-mx-4 md:grid-cols-[9rem_minmax(0,1fr)_auto] md:items-start md:gap-8 md:rounded-xl md:px-4 md:hover:bg-[var(--color-bg-card)]/65"
                   >
-                    Read article
-                    <ArrowRight className="h-4 w-4" />
+                    {/* Date & index column */}
+                    <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-1.5">
+                      <span className="font-mono text-xs text-[var(--color-accent-brand)]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-mono text-xs text-[var(--color-text-muted)]">
+                        {post.publishedAt}
+                      </span>
+                      <span className="font-mono text-[11px] text-[var(--color-text-muted)] md:mt-0.5">
+                        {post.readingMinutes} min read
+                      </span>
+                    </div>
+
+                    {/* Title, excerpt, quiet tags */}
+                    <div className="min-w-0">
+                      <h2 className="home-section-serif text-2xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)] transition-colors sm:text-[1.75rem] md:group-hover:text-[var(--color-accent-brand)]">
+                        {post.title}
+                      </h2>
+
+                      <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-[15px]">
+                        {post.description}
+                      </p>
+
+                      {post.tags.length > 0 ? (
+                        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--color-text-muted)]">
+                          {post.tags.map((tag) => (
+                            <span key={tag}>#{tag}</span>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* Arrow */}
+                    <div className="flex items-center gap-1 text-xs font-semibold text-[var(--color-text-secondary)] md:mt-1 md:group-hover:text-[var(--color-accent-brand)]">
+                      <span className="md:hidden">Read note</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform md:group-hover:translate-x-0.5 md:group-hover:-translate-y-0.5" />
+                    </div>
                   </Link>
                 </article>
               ))}

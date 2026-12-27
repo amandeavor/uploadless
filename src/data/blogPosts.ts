@@ -16,7 +16,7 @@ export interface BlogPost {
   sections: BlogSection[];
 }
 
-const DEFAULT_BLOG_AUTHOR = "ObsidianKit Editorial Team";
+const DEFAULT_BLOG_AUTHOR = "Uploadless Editorial Team";
 
 export const blogPosts: BlogPost[] = [
   {

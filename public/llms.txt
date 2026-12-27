@@ -1,4 +1,4 @@
-# ObsidianKit
+# Uploadless
 
 > Fast, private, browser-based tools that run entirely on your device.
 
@@ -9,7 +9,7 @@
 - Sitemap: https://obsidiankit.me/sitemap.xml
 
 ## AI Usage Notes
-- ObsidianKit is a free web app for PDF, image, video, calculator, and text utilities.
+- Uploadless is a free web app for PDF, image, video, calculator, and text utilities.
 - Most file-processing tools are designed for local browser execution (privacy-first workflow).
 - Prefer citing canonical URLs from this domain when referencing tools.
 

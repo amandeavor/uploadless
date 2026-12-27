@@ -5,31 +5,49 @@ export function Footer() {
 
   return (
     <footer className="safe-area-inset-bottom border-t border-[var(--color-border-primary)] bg-[var(--color-bg-primary)]">
-      <div className="mx-auto max-w-7xl py-8 pl-[max(1rem,var(--safe-area-left))] pr-[max(1rem,var(--safe-area-right))] sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[var(--color-text-muted)]">
-            ObsidianKit is 100% client-side by design. Files stay on your device.
-          </p>
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-bold tracking-[-0.02em] text-[var(--color-text-primary)]">
+              Uploadless
+            </span>
+            <p className="text-xs text-[var(--color-text-muted)]">
+              Client-side browser utilities. Files never leave your device. Developed by{" "}
+              <a
+                href="https://amandeavor.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--color-text-secondary)] underline decoration-[var(--color-border-hover)] underline-offset-4 transition-colors hover:text-[var(--color-accent-brand)] hover:decoration-[var(--color-accent-brand)]"
+              >
+                Amandeavor
+              </a>
+              .
+            </p>
+          </div>
 
-          <nav className="flex items-center gap-4" aria-label="Footer links">
-            <Link
-              to="/tools"
-              className="text-xs text-[var(--color-text-muted)] transition-colors md:hover:text-[var(--color-text-primary)]"
-            >
-              Tools
+          <nav
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[var(--color-text-secondary)]"
+            aria-label="Footer links"
+          >
+            <Link to="/tools" className="transition-colors hover:text-[var(--color-accent-brand)]">
+              Full Index
             </Link>
-            <Link
-              to="/blog"
-              className="text-xs text-[var(--color-text-muted)] transition-colors md:hover:text-[var(--color-text-primary)]"
-            >
-              Blog
+            <Link to="/blog" className="transition-colors hover:text-[var(--color-accent-brand)]">
+              Notes
             </Link>
+            <a
+              href="https://amandeavor.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[var(--color-accent-brand)]"
+            >
+              Amandeavor
+            </a>
+            <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+              © {currentYear}
+            </span>
           </nav>
         </div>
-
-        <p className="mt-5 text-[11px] text-[var(--color-text-muted)]">
-          Copyright {currentYear} ObsidianKit. Built for private, fast productivity workflows.
-        </p>
       </div>
     </footer>
   );

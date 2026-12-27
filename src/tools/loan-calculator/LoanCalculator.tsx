@@ -12,17 +12,18 @@ export default function LoanCalculator() {
     const r = parseFloat(rate);
     const y = parseFloat(years);
 
-    if (!p || !r || !y || p <= 0 || r <= 0 || y <= 0) {
+    if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(y) || p <= 0 || r < 0 || y <= 0) {
       return null;
     }
 
     const monthlyInterestRatio = r / 100 / 12;
     const numberOfPayments = y * 12;
 
-    const top = Math.pow(1 + monthlyInterestRatio, numberOfPayments);
-    const bottom = top - 1;
-    const sp = top / bottom;
-    const emi = p * monthlyInterestRatio * sp;
+    const emi =
+      monthlyInterestRatio === 0
+        ? p / numberOfPayments
+        : (p * monthlyInterestRatio * Math.pow(1 + monthlyInterestRatio, numberOfPayments)) /
+          (Math.pow(1 + monthlyInterestRatio, numberOfPayments) - 1);
 
     const totalPayment = emi * numberOfPayments;
     const totalInterest = totalPayment - p;

@@ -1,86 +1,112 @@
-import { Link } from "react-router-dom";
-import { BookOpen, Grid2x2, Wrench } from "lucide-react";
-import { SearchBar } from "@/components/ui/SearchBar";
+import { Link, useLocation } from "react-router-dom";
+import { Search } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { tools } from "@/data/tools";
+import { cn } from "@/lib/utils";
+import { useCommandPaletteStore } from "@/stores/commandPaletteStore";
 
 export function Navbar() {
+  const { pathname } = useLocation();
+  const openPalette = useCommandPaletteStore((state) => state.open);
+
+  const isToolsActive = pathname === "/tools" || pathname.startsWith("/category/");
+  const isBlogActive = pathname.startsWith("/blog");
+
   return (
-    <header
-      className="safe-area-inset-top sticky top-0 z-40 border-b border-[var(--color-border-primary)]
-                 bg-[var(--color-bg-primary)]/82 backdrop-blur-xl"
-    >
+    <header className="safe-area-inset-top sticky top-0 z-40 border-b border-[var(--color-border-primary)] bg-[var(--glass-nav)] backdrop-blur-xl">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-7xl items-center gap-3 pl-[max(1rem,var(--safe-area-left))]
-                   pr-[max(1rem,var(--safe-area-right))] sm:pl-[max(1.5rem,var(--safe-area-left))]
-                   sm:pr-[max(1.5rem,var(--safe-area-right))] lg:pl-[max(2rem,var(--safe-area-left))]
-                   lg:pr-[max(2rem,var(--safe-area-right))]"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10"
       >
-        {/* Logo */}
-        <Link
-          to="/"
-          id="site-logo"
-          aria-label="Go to ObsidianKit home"
-          className="mobile-tap-feedback flex shrink-0 items-center gap-2 rounded-lg px-2 py-2 text-[var(--color-text-primary)]
-                     transition-opacity duration-200 active:scale-[0.985] md:hover:opacity-80"
-        >
-          <Wrench className="h-5 w-5" />
-          <span className="text-[15px] font-bold tracking-tight sm:text-base">ObsidianKit</span>
-        </Link>
-
-        <div className="hidden items-center gap-2 md:flex">
+        {/* Left: Brand + quiet text nav */}
+        <div className="flex items-center gap-7">
           <Link
-            to="/tools"
-            className="mobile-tap-feedback inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--color-border-primary)]
-                       bg-[var(--color-bg-card)] px-3.5 text-xs font-medium text-[var(--color-text-secondary)]
-                       transition-all duration-200 active:scale-[0.985] md:hover:border-[var(--color-border-hover)] md:hover:text-[var(--color-text-primary)]"
+            to="/"
+            id="site-logo"
+            aria-label="Go to Uploadless home"
+            className="group flex shrink-0 items-center gap-2.5 text-[var(--color-text-primary)] transition-opacity md:hover:opacity-85"
           >
-            <Grid2x2 className="h-3.5 w-3.5" />
-            All Tools
+            <svg
+              viewBox="0 0 32 32"
+              className="h-6 w-6 shrink-0"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 5h22v14L19 27H5V5z"
+                fill="var(--color-text-primary)"
+              />
+              <path
+                d="M21 27l6-6v6h-6z"
+                fill="var(--color-accent-brand)"
+              />
+              <path
+                d="M11 11h10v6.5L17.5 21H11V11z"
+                fill="var(--color-bg-primary)"
+              />
+            </svg>
+            <span className="text-[15px] font-bold tracking-[-0.02em]">
+              Uploadless
+            </span>
           </Link>
 
-          <Link
-            to="/blog"
-            className="mobile-tap-feedback inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--color-border-primary)]
-                       bg-[var(--color-bg-card)] px-3.5 text-xs font-medium text-[var(--color-text-secondary)]
-                       transition-all duration-200 active:scale-[0.985] md:hover:border-[var(--color-border-hover)] md:hover:text-[var(--color-text-primary)]"
+          <div className="hidden items-center gap-5 md:flex">
+            <Link
+              to="/tools"
+              className={cn(
+                "text-[13px] font-medium transition-colors",
+                isToolsActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+              )}
+            >
+              Index
+              <span className="ml-1.5 font-mono text-[11px] text-[var(--color-text-muted)]">
+                {tools.length}
+              </span>
+            </Link>
+
+            <Link
+              to="/blog"
+              className={cn(
+                "text-[13px] font-medium transition-colors",
+                isBlogActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+              )}
+            >
+              Notes
+            </Link>
+          </div>
+        </div>
+
+        {/* Right: Search trigger + Theme */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open quick tool search (Command K)"
+            className="hidden h-9 w-56 items-center gap-2 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 text-left text-xs text-[var(--color-text-muted)] transition-colors sm:flex md:hover:border-[var(--color-border-hover)] md:hover:text-[var(--color-text-secondary)] lg:w-64"
           >
-            <BookOpen className="h-3.5 w-3.5" />
-            Blog
-          </Link>
-        </div>
+            <Search className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent-brand)]" />
+            <span className="flex-1 truncate">Search tools...</span>
+            <span className="text-[11px] font-medium tracking-wide text-[var(--color-text-muted)]">
+              Ctrl K
+            </span>
+          </button>
 
-        {/* Search */}
-        <div className="mx-2 hidden max-w-md flex-1 sm:block">
-          <SearchBar variant="navbar" />
-        </div>
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Search tools"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] sm:hidden"
+          >
+            <Search className="h-4 w-4" />
+          </button>
 
-        {/* Actions */}
-        <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
         </div>
       </nav>
-
-      {/* Mobile search */}
-      <div className="border-t border-[var(--color-border-primary)] px-4 py-2.5 pl-[max(1rem,var(--safe-area-left))] pr-[max(1rem,var(--safe-area-right))] sm:hidden">
-        <SearchBar variant="navbar" />
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <Link
-            to="/tools"
-            className="mobile-tap-feedback inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-xs font-medium text-[var(--color-text-secondary)] active:scale-[0.985]"
-          >
-            <Grid2x2 className="h-3.5 w-3.5" />
-            All Tools
-          </Link>
-          <Link
-            to="/blog"
-            className="mobile-tap-feedback inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-xs font-medium text-[var(--color-text-secondary)] active:scale-[0.985]"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            Blog
-          </Link>
-        </div>
-      </div>
     </header>
   );
 }

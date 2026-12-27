@@ -288,7 +288,7 @@ export default function PdfCompressor() {
           if (rasterBlob.size < selectedBlob.size) {
             selectedBlob = rasterBlob;
             selectedEngine = "raster";
-            notes.push("Advanced page-raster pipeline produced a smaller result.");
+            notes.push("Page-raster pipeline produced a smaller file (note: selectable text and hyperlinks are flattened into page images).");
           } else {
             notes.push("Advanced page-raster pipeline was tested but not selected because another result was smaller.");
           }
@@ -434,41 +434,50 @@ export default function PdfCompressor() {
 
         const strongProfile = completedAttempts.find((entry) => entry.mode === "strong");
         if (strongProfile && !strongProfile.attempt.usedOriginalFallback) {
-          let iterativeSeedBlob = strongProfile.attempt.blob;
-          let iterativeSeedBytes = new Uint8Array(await iterativeSeedBlob.arrayBuffer());
+          // Always re-render from the ORIGINAL PDF bytes at lower DPI/quality to avoid JPEG-on-JPEG generation loss.
+          const extraProfiles = [
+            { dpi: 112, quality: 0.64 },
+            { dpi: 96, quality: 0.56 },
+          ];
 
-          for (let pass = 1; pass <= 2; pass += 1) {
-            setProgress({ current: 0, total: 0, label: `Running strong iterative pass ${pass}/2...` });
+          for (let pass = 0; pass < extraProfiles.length; pass += 1) {
+            setProgress({ current: 0, total: 0, label: `Running strong pass ${pass + 1}/${extraProfiles.length}...` });
             await waitForPaint();
 
             try {
-              const iterativeAttempt = await runCompressionAttempt(
-                iterativeSeedBytes,
-                iterativeSeedBlob,
+              const rasterBlob = await compressWithRasterStrategy(
+                originalPdfBytes,
                 "strong",
                 workCanvas,
+                setProgress,
+                extraProfiles[pass],
               );
 
-              const gainedEnough = iterativeAttempt.blob.size < iterativeSeedBlob.size * 0.985;
-              if (!gainedEnough) {
+              if (rasterBlob.size < selectedProfile.attempt.blob.size * 0.985) {
+                evaluatedProfiles.push(`Strong raster pass ${pass + 1} (${extraProfiles[pass].dpi} DPI)`);
+                selectedProfile = {
+                  key: `strong-raster-${pass + 1}`,
+                  label: `Strong raster pass ${pass + 1}`,
+                  mode: "strong",
+                  attempt: {
+                    modeUsed: "strong",
+                    blob: rasterBlob,
+                    imageTotal: strongProfile.attempt.imageTotal,
+                    imageOptimized: strongProfile.attempt.imageOptimized,
+                    duplicateObjectsRemoved: strongProfile.attempt.duplicateObjectsRemoved,
+                    unusedObjectsRemoved: strongProfile.attempt.unusedObjectsRemoved,
+                    usedOriginalFallback: false,
+                    notes: [
+                      `Rendered directly from original PDF at ${extraProfiles[pass].dpi} DPI (selectable text and links flattened to keep output sharp).`,
+                    ],
+                  },
+                };
+              } else {
                 break;
               }
-
-              iterativeSeedBlob = iterativeAttempt.blob;
-              iterativeSeedBytes = new Uint8Array(await iterativeSeedBlob.arrayBuffer());
-              evaluatedProfiles.push(`Strong iterative pass ${pass}`);
-
-              if (iterativeAttempt.blob.size < selectedProfile.attempt.blob.size) {
-                selectedProfile = {
-                  key: `strong-iterative-${pass}`,
-                  label: `Strong iterative pass ${pass}`,
-                  mode: "strong",
-                  attempt: iterativeAttempt,
-                };
-              }
             } catch (error) {
-              attemptErrors.push(`Strong iterative pass ${pass} failed.`);
-              console.warn(`Strong iterative pass ${pass} failed`, error);
+              attemptErrors.push(`Strong pass ${pass + 1} failed.`);
+              console.warn(`Strong pass ${pass + 1} failed`, error);
               break;
             }
           }
@@ -502,47 +511,57 @@ export default function PdfCompressor() {
         }
 
         if (selectedProfile.attempt.blob.size > requestedTargetBytes) {
-          let tighteningSeedBlob = selectedProfile.attempt.blob;
-          let tighteningSeedBytes = new Uint8Array(await tighteningSeedBlob.arrayBuffer());
           const tighteningMode: CompressionMode = mode === "light" ? "recommended" : "strong";
+          // Step down DPI/quality directly from original PDF bytes to prevent blurry double-rasterization.
+          const tighteningProfiles = [
+            { dpi: 115, quality: 0.65 },
+            { dpi: 96, quality: 0.56 },
+            { dpi: 82, quality: 0.48 },
+            { dpi: 72, quality: 0.42 },
+          ];
 
-          for (let pass = 1; pass <= 4; pass += 1) {
-            setProgress({ current: 0, total: 0, label: `Target-size tightening pass ${pass}/4...` });
+          for (let pass = 0; pass < tighteningProfiles.length; pass += 1) {
+            const spec = tighteningProfiles[pass];
+            setProgress({ current: 0, total: 0, label: `Target-size pass ${pass + 1}/${tighteningProfiles.length} (${spec.dpi} DPI)...` });
             await waitForPaint();
 
             try {
-              const tightenedAttempt = await runCompressionAttempt(
-                tighteningSeedBytes,
-                tighteningSeedBlob,
+              const rasterBlob = await compressWithRasterStrategy(
+                originalPdfBytes,
                 tighteningMode,
                 workCanvas,
+                setProgress,
+                spec,
               );
 
-              evaluatedProfiles.push(`Target-size tightening pass ${pass}`);
+              evaluatedProfiles.push(`Target-size pass ${pass + 1} (${spec.dpi} DPI)`);
 
-              if (tightenedAttempt.blob.size < selectedProfile.attempt.blob.size) {
+              if (rasterBlob.size < selectedProfile.attempt.blob.size) {
                 selectedProfile = {
-                  key: `target-tighten-${pass}`,
-                  label: `Target-size tightening pass ${pass}`,
+                  key: `target-tighten-${pass + 1}`,
+                  label: `Target-size pass ${pass + 1}`,
                   mode: tighteningMode,
-                  attempt: tightenedAttempt,
+                  attempt: {
+                    modeUsed: tighteningMode,
+                    blob: rasterBlob,
+                    imageTotal: selectedProfile.attempt.imageTotal,
+                    imageOptimized: selectedProfile.attempt.imageOptimized,
+                    duplicateObjectsRemoved: selectedProfile.attempt.duplicateObjectsRemoved,
+                    unusedObjectsRemoved: selectedProfile.attempt.unusedObjectsRemoved,
+                    usedOriginalFallback: false,
+                    notes: [
+                      `Rendered directly from original PDF at ${spec.dpi} DPI to meet target cap (selectable text and links flattened).`,
+                    ],
+                  },
                 };
               }
 
-              if (tightenedAttempt.blob.size <= requestedTargetBytes) {
-                break;
-              }
-
-              const improvement = tighteningSeedBlob.size - tightenedAttempt.blob.size;
-              tighteningSeedBlob = tightenedAttempt.blob;
-              tighteningSeedBytes = new Uint8Array(await tighteningSeedBlob.arrayBuffer());
-
-              if (improvement < Math.max(1024, tighteningSeedBlob.size * 0.005)) {
+              if (rasterBlob.size <= requestedTargetBytes) {
                 break;
               }
             } catch (error) {
-              attemptErrors.push(`Target-size tightening pass ${pass} failed.`);
-              console.warn(`Target-size tightening pass ${pass} failed`, error);
+              attemptErrors.push(`Target-size pass ${pass + 1} failed.`);
+              console.warn(`Target-size pass ${pass + 1} failed`, error);
               break;
             }
           }

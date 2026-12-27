@@ -18,6 +18,11 @@ export default function TemperatureConverter() {
       return;
     }
     const c = parseFloat(val);
+    if (!Number.isFinite(c)) {
+      setFahrenheit("");
+      setKelvin("");
+      return;
+    }
     setFahrenheit(round((c * 9) / 5 + 32).toString());
     setKelvin(round(c + 273.15).toString());
   }
@@ -30,7 +35,12 @@ export default function TemperatureConverter() {
       return;
     }
     const f = parseFloat(val);
-    const c = (f - 32) * 5 / 9;
+    if (!Number.isFinite(f)) {
+      setCelsius("");
+      setKelvin("");
+      return;
+    }
+    const c = ((f - 32) * 5) / 9;
     setCelsius(round(c).toString());
     setKelvin(round(c + 273.15).toString());
   }
@@ -43,6 +53,11 @@ export default function TemperatureConverter() {
       return;
     }
     const k = parseFloat(val);
+    if (!Number.isFinite(k)) {
+      setCelsius("");
+      setFahrenheit("");
+      return;
+    }
     const c = k - 273.15;
     setCelsius(round(c).toString());
     setFahrenheit(round((c * 9) / 5 + 32).toString());

@@ -204,7 +204,7 @@ export function ToolSeoContent({
             Is {toolName} free to use?
           </h3>
           <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            Yes. ObsidianKit tools are free and optimized for private, browser-based workflows.
+            Yes. Uploadless tools are free and optimized for private, browser-based workflows.
           </p>
         </section>
 

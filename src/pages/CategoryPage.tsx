@@ -5,7 +5,9 @@ import { AdSlot } from "@/components/monetization/AdSlot";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { getCategoryById } from "@/data/categories";
 import { getToolsByCategory } from "@/data/tools";
+import { getCategoryTone } from "@/lib/categoryTheme";
 import { buildCategorySeo, buildNotFoundSeo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { ToolCard } from "@/components/ui/ToolCard";
 
 export function CategoryPage() {
@@ -60,6 +62,7 @@ export function CategoryPage() {
   }
 
   const Icon = category.icon;
+  const tone = getCategoryTone(category.id);
   const totalTools = categoryTools.length;
   const visibleTools = filteredTools.length;
 
@@ -98,8 +101,10 @@ export function CategoryPage() {
 
               <div className="flex items-center gap-3.5 sm:gap-4">
                 <div
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-primary)]
-                             bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] sm:h-16 sm:w-16"
+                  className={cn(
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border sm:h-16 sm:w-16",
+                    tone.badgeClass,
+                  )}
                 >
                   <Icon className="h-5 w-5 animate-[tool-ready-pop_220ms_cubic-bezier(0.22,1,0.36,1)_both] sm:h-7 sm:w-7" />
                 </div>

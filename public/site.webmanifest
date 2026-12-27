@@ -1,6 +1,6 @@
 {
-  "name": "ObsidianKit",
-  "short_name": "ObsidianKit",
+  "name": "Uploadless",
+  "short_name": "Uploadless",
   "description": "Private browser-based utility suite with 100% local file processing.",
   "start_url": "/",
   "scope": "/",

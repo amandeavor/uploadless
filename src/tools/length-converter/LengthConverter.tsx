@@ -26,7 +26,7 @@ export default function LengthConverter() {
 
   const result = useMemo(() => {
     const v = parseFloat(value);
-    if (isNaN(v)) return "";
+    if (!Number.isFinite(v)) return "";
     const meters = v * units[fromIdx].toMeters;
     const converted = meters / units[toIdx].toMeters;
     // Smart formatting: up to 6 decimal places, trim trailing zeros
@@ -50,7 +50,7 @@ export default function LengthConverter() {
   // Quick conversion table for the selected "from" unit
   const quickTable = useMemo(() => {
     const v = parseFloat(value);
-    if (isNaN(v) || v === 0) return [];
+    if (!Number.isFinite(v) || v === 0) return [];
     return units
       .filter((_, i) => i !== fromIdx)
       .map((u) => {

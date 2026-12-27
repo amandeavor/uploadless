@@ -216,7 +216,7 @@ export default function PdfEditor() {
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 rows={3}
-                placeholder={editMode === "watermark" ? "CONFIDENTIAL" : "Reviewed by ObsidianKit"}
+                placeholder={editMode === "watermark" ? "CONFIDENTIAL" : "Reviewed by Uploadless"}
                 className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none focus:border-[var(--color-border-hover)]"
               />
             </div>

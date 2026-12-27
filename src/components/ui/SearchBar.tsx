@@ -69,7 +69,7 @@ export function SearchBar({
           id={isHero ? "hero-search" : "navbar-search"}
           type="text"
           role="combobox"
-          aria-label="Search ObsidianKit tools"
+          aria-label="Search Uploadless tools"
           aria-expanded={showDropdown}
           aria-controls={listboxId}
           aria-autocomplete="list"

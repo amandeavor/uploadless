@@ -732,13 +732,16 @@ async function optimizeImageEntry(
       workCanvas.height = targetHeight;
 
       if (hasAlpha) {
-        // Preserve transparency by using PNG
-        const context = workCanvas.getContext("2d", { alpha: true });
+        // Use a dedicated canvas with alpha enabled so opaque workCanvas context lock never strips transparency.
+        const alphaCanvas = document.createElement("canvas");
+        alphaCanvas.width = targetWidth;
+        alphaCanvas.height = targetHeight;
+        const context = alphaCanvas.getContext("2d", { alpha: true });
         if (!context) continue;
         context.clearRect(0, 0, targetWidth, targetHeight);
         context.drawImage(sourceCanvas, 0, 0, targetWidth, targetHeight);
 
-        const blob = await canvasToPngBlob(workCanvas);
+        const blob = await canvasToPngBlob(alphaCanvas);
         if (!blob) continue;
 
         const pngBytes = new Uint8Array(await blob.arrayBuffer());
@@ -856,6 +859,16 @@ export async function compressWithObjectStrategy(
   const pdfDoc = await PDFDocument.load(inputBytes);
   stripMetadata(pdfDoc);
 
+  // Deduplicate identical images BEFORE optimizing so repeated assets are only decoded/re-encoded once.
+  updateProgress({ current: 0, total: 0, label: "Removing duplicate objects..." });
+  let duplicateObjectsRemoved = 0;
+  try {
+    duplicateObjectsRemoved = await dedupeDuplicateImageObjects(pdfDoc);
+  } catch {
+    duplicateObjectsRemoved = 0;
+  }
+  await waitForPaint();
+
   const imageEntries = collectImageStreams(pdfDoc);
   let imageOptimized = 0;
 
@@ -886,15 +899,6 @@ export async function compressWithObjectStrategy(
     await waitForPaint();
   }
 
-  updateProgress({ current: 0, total: 0, label: "Removing duplicate objects..." });
-  let duplicateObjectsRemoved = 0;
-  try {
-    duplicateObjectsRemoved = await dedupeDuplicateImageObjects(pdfDoc);
-  } catch {
-    duplicateObjectsRemoved = 0;
-  }
-  await waitForPaint();
-
   updateProgress({ current: 0, total: 0, label: "Pruning unused objects..." });
   let unusedObjectsRemoved = 0;
   try {
@@ -921,6 +925,7 @@ export async function compressWithRasterStrategy(
   mode: CompressionMode,
   workCanvas: HTMLCanvasElement,
   updateProgress: (progress: CompressionProgress) => void,
+  overrides?: { dpi: number; quality: number },
 ): Promise<Blob> {
   const pdfjs = await loadPdfJs();
 
@@ -933,8 +938,8 @@ export async function compressWithRasterStrategy(
   try {
     const outputDoc = await PDFDocument.create();
     const pageCount = sourceDocument.numPages;
-    const renderScaleBase = getRasterDpi(mode, pageCount, inputBytes.length) / 72;
-    const jpegQuality = getRasterQuality(mode);
+    const renderScaleBase = (overrides?.dpi ?? getRasterDpi(mode, pageCount, inputBytes.length)) / 72;
+    const jpegQuality = overrides?.quality ?? getRasterQuality(mode);
     const maxRenderArea = mode === "recommended" ? 8_000_000 : 5_500_000;
 
     for (let pageIndex = 1; pageIndex <= pageCount; pageIndex += 1) {
