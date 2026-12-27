@@ -23,7 +23,7 @@ export default function CidrCalculator() {
   const info = useMemo(() => {
     const [ipStr, prefixStr] = cidr.trim().split("/");
     const ip = ipToInt(ipStr ?? "");
-    const prefix = Number(prefixStr);
+    const prefix = prefixStr && /^\d+$/.test(prefixStr) ? Number(prefixStr) : NaN;
     if (ip === null || !Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
       return null;
     }

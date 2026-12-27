@@ -55,14 +55,14 @@ export default function GstCalculator() {
           </label>
           <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
             <span>GST Rate (%)</span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <input
                 type="number"
                 min="0"
                 step="any"
                 value={rate}
                 onChange={(e) => setRate(e.target.value)}
-                className="flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+                className="min-w-[84px] flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
               />
               {["5", "12", "18", "28"].map((preset) => (
                 <button

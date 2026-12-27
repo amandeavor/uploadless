@@ -130,5 +130,6 @@
   "/tool/word-counter",
   "/tool/word-frequency",
   "/tool/word-to-pdf",
-  "/tools"
+  "/tools",
+  "/workflows"
 ]

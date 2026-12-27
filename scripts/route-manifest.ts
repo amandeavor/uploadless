@@ -2,7 +2,7 @@ import { publishedBlogPosts } from "../src/data/blogPosts";
 import { categories } from "../src/data/categories";
 import { tools } from "../src/data/tools";
 
-const CORE_ROUTES = ["/", "/tools", "/blog", "/404"] as const;
+const CORE_ROUTES = ["/", "/tools", "/workflows", "/blog", "/404"] as const;
 const NON_INDEXABLE_ROUTES = new Set<string>(["/404"]);
 
 export function buildPublicRoutes(): string[] {

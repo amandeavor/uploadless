@@ -34,6 +34,11 @@ const BlogPostPage = lazy(async () => {
   return { default: module.BlogPostPage };
 });
 
+const WorkflowsPage = lazy(async () => {
+  const module = await import("@/pages/WorkflowsPage");
+  return { default: module.WorkflowsPage };
+});
+
 const NotFoundPage = lazy(async () => {
   const module = await import("@/pages/NotFoundPage");
   return { default: module.NotFoundPage };
@@ -63,6 +68,7 @@ function AppRoutes() {
           <Route path="/tool/:toolId" element={<ToolPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/workflows" element={<WorkflowsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

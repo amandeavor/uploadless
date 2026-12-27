@@ -20,6 +20,9 @@ export default function SipCalculator() {
     const i = r / 100 / 12;
     const invested = p * n;
     const futureValue = i === 0 ? invested : p * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    if (!Number.isFinite(futureValue) || !Number.isFinite(invested)) {
+      return null;
+    }
     return { invested, futureValue, returns: futureValue - invested };
   }, [monthly, rate, years]);
 

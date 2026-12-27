@@ -10,6 +10,7 @@ export function Navbar() {
   const openPalette = useCommandPaletteStore((state) => state.open);
 
   const isToolsActive = pathname === "/tools" || pathname.startsWith("/category/");
+  const isWorkflowsActive = pathname === "/workflows";
   const isBlogActive = pathname.startsWith("/blog");
 
   return (
@@ -64,6 +65,18 @@ export function Navbar() {
               <span className="ml-1.5 font-mono text-[11px] text-[var(--color-text-muted)]">
                 {tools.length}
               </span>
+            </Link>
+
+            <Link
+              to="/workflows"
+              className={cn(
+                "text-[13px] font-medium transition-colors",
+                isWorkflowsActive
+                  ? "text-[var(--color-accent-brand)]"
+                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+              )}
+            >
+              Workflows
             </Link>
 
             <Link
