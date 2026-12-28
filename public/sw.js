@@ -1,4 +1,4 @@
-const CACHE_VERSION = "uploadless-v1";
+const CACHE_VERSION = "uploadless-v2";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
@@ -142,7 +142,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (request.mode === "navigate") {
-    event.respondWith(staleWhileRevalidate(request, APP_SHELL_CACHE));
+    event.respondWith(networkFirstWithTimeout(request, APP_SHELL_CACHE, 3500));
     return;
   }
 
