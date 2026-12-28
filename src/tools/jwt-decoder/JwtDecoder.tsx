@@ -51,7 +51,7 @@ export default function JwtDecoder() {
           onChange={(e) => setToken(e.target.value)}
           rows={4}
           placeholder="Paste a JWT token (header.payload.signature)..."
-          className="w-full resize-y break-all rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
+          className="w-full resize-y break-all rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
         />
       </div>
 
@@ -76,7 +76,7 @@ export default function JwtDecoder() {
           ) : null}
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+            <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
               <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
                 Header
               </p>
@@ -84,7 +84,7 @@ export default function JwtDecoder() {
                 {JSON.stringify(decoded.header, null, 2)}
               </pre>
             </div>
-            <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+            <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
               <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-sage)]">
                 Payload
               </p>

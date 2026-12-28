@@ -37,7 +37,7 @@ export default function WordFrequency() {
         onChange={(e) => setText(e.target.value)}
         rows={6}
         placeholder="Paste text to analyze word frequency..."
-        className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 text-sm text-[var(--color-text-primary)] outline-none"
+        className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 text-sm text-[var(--color-text-primary)] outline-none"
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-4 py-3 text-xs">
@@ -52,7 +52,7 @@ export default function WordFrequency() {
         </label>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[var(--color-border-primary)]">
+      <div className="overflow-hidden rounded-xl border border-[var(--color-border-primary)]">
         <table className="w-full text-left text-xs">
           <thead className="bg-[var(--color-bg-card)] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
             <tr>

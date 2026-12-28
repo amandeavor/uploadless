@@ -34,16 +34,16 @@ export default function BoxShadowGenerator() {
 
   return (
     <div className="space-y-6">
-      <div className="flex h-60 items-center justify-center rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-secondary)]">
+      <div className="flex h-60 items-center justify-center rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-secondary)]">
         <div
-          className="flex h-28 w-44 items-center justify-center rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-sm font-semibold text-[var(--color-text-primary)]"
+          className="flex h-28 w-44 items-center justify-center rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-sm font-semibold text-[var(--color-text-primary)]"
           style={{ boxShadow: shadowValue }}
         >
           Preview
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
         {[
           { label: "Horizontal (X)", val: x, set: setX, min: -60, max: 60, unit: "px" },
           { label: "Vertical (Y)", val: y, set: setY, min: -60, max: 60, unit: "px" },

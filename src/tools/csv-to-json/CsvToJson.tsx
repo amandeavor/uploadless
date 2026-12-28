@@ -105,7 +105,7 @@ export default function CsvToJson() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-3">
         <div className="inline-flex rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-1">
           {(["csv-to-json", "json-to-csv"] as const).map((m) => (
             <button
@@ -149,7 +149,7 @@ export default function CsvToJson() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={12}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
           />
           {result.error ? <p className="text-xs text-red-400">{result.error}</p> : null}
         </div>

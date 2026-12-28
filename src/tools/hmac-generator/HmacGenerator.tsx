@@ -67,7 +67,7 @@ export default function HmacGenerator() {
           type="text"
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
-          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-2.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-2.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
         />
       </div>
 
@@ -77,11 +77,11 @@ export default function HmacGenerator() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
-          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
         />
       </div>
 
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
         <div className="mb-2 flex items-center justify-between">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
             Hex Signature

@@ -41,7 +41,7 @@ export default function TimestampConverter() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-5 py-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
             Current Unix Timestamp
@@ -59,14 +59,14 @@ export default function TimestampConverter() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="space-y-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+        <div className="space-y-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
           <label className="block space-y-2 text-xs text-[var(--color-text-secondary)]">
             <span>Timestamp → Date (seconds or ms)</span>
             <input
               type="text"
               value={tsInput}
               onChange={(e) => setTsInput(e.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
             />
           </label>
 
@@ -90,14 +90,14 @@ export default function TimestampConverter() {
           ) : null}
         </div>
 
-        <div className="space-y-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+        <div className="space-y-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
           <label className="block space-y-2 text-xs text-[var(--color-text-secondary)]">
             <span>Date → Timestamp</span>
             <input
               type="datetime-local"
               value={dateInput}
               onChange={(e) => setDateInput(e.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
             />
           </label>
 

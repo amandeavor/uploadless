@@ -146,7 +146,7 @@ export default function ColorPaletteGenerator() {
             key={`${swatch.label}-${swatch.hex}`}
             type="button"
             onClick={() => copyText(swatch.hex, swatch.hex)}
-            className="group overflow-hidden rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-left transition-transform hover:-translate-y-0.5"
+            className="group overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] text-left transition-transform hover:-translate-y-0.5"
           >
             <div className="h-28 w-full" style={{ backgroundColor: swatch.hex }} />
             <div className="flex items-center justify-between px-3 py-2.5">
@@ -164,7 +164,7 @@ export default function ColorPaletteGenerator() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
         <div className="mb-2 flex items-center justify-between">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
             CSS Variables

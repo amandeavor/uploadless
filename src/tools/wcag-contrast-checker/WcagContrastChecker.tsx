@@ -40,7 +40,7 @@ export default function WcagContrastChecker() {
   return (
     <div className="space-y-6">
       <div
-        className="rounded-2xl border border-[var(--color-border-primary)] p-8 sm:p-10"
+        className="rounded-xl border border-[var(--color-border-primary)] p-8 sm:p-10"
         style={{ backgroundColor: parseHex(bg) ? bg : "#0c0c0b", color: parseHex(fg) ? fg : "#f4f1ea" }}
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-80">
@@ -55,7 +55,7 @@ export default function WcagContrastChecker() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>Foreground (Text)</span>
           <div className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function WcagContrastChecker() {
               type="text"
               value={fg}
               onChange={(e) => setFg(e.target.value)}
-              className="flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3.5 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+              className="flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3.5 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
             />
           </div>
         </label>
@@ -96,7 +96,7 @@ export default function WcagContrastChecker() {
               type="text"
               value={bg}
               onChange={(e) => setBg(e.target.value)}
-              className="flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3.5 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+              className="flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3.5 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
             />
           </div>
         </label>

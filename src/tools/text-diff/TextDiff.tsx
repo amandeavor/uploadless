@@ -44,7 +44,7 @@ export default function TextDiff() {
             value={original}
             onChange={(e) => setOriginal(e.target.value)}
             rows={10}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </div>
         <div className="space-y-2">
@@ -53,12 +53,12 @@ export default function TextDiff() {
             value={modified}
             onChange={(e) => setModified(e.target.value)}
             rows={10}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)]">
+      <div className="overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)]">
         <div className="flex items-center gap-4 border-b border-[var(--color-border-primary)] px-4 py-2.5 font-mono text-xs">
           <span className="text-emerald-400">+{counts.added} added</span>
           <span className="text-red-400">−{counts.removed} removed</span>

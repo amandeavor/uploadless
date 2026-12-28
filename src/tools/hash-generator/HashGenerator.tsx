@@ -49,7 +49,7 @@ export default function HashGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label className="text-xs font-medium text-[var(--color-text-secondary)]">
             Text Input {fileName ? `· Hashed file: ${fileName}` : ""}
@@ -66,7 +66,7 @@ export default function HashGenerator() {
           onChange={(e) => setText(e.target.value)}
           rows={5}
           placeholder="Enter text to hash..."
-          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
         />
 
         <button

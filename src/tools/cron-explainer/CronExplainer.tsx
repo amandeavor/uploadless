@@ -38,14 +38,14 @@ export default function CronExplainer() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
         <label className="block space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>Cron Expression (5 fields)</span>
           <input
             type="text"
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-base font-semibold tracking-wider text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-base font-semibold tracking-wider text-[var(--color-text-primary)] outline-none"
           />
         </label>
 

@@ -41,7 +41,7 @@ export default function DiscountCalculator() {
               type="number"
               value={field.val}
               onChange={(e) => field.set(e.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-2.5 font-mono text-sm text-[var(--color-text-primary)] outline-none"
             />
           </label>
         ))}
@@ -55,7 +55,7 @@ export default function DiscountCalculator() {
             { label: "Effective Off", value: `${result.effectivePct.toFixed(1)}%`, accent: false },
             { label: "Tax Added", value: result.taxAmt.toFixed(2), accent: false },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+            <div key={stat.label} className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">{stat.label}</p>
               <p
                 className={`mt-1 font-mono text-2xl font-bold ${

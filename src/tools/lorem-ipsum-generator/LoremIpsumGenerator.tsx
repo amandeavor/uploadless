@@ -48,7 +48,7 @@ export default function LoremIpsumGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
         <div className="inline-flex rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-1">
           {(["paragraphs", "sentences", "words"] as const).map((u) => (
             <button
@@ -77,7 +77,7 @@ export default function LoremIpsumGenerator() {
             max={unit === "words" ? 500 : 20}
             value={count}
             onChange={(e) => setCount(Number(e.target.value))}
-            className="w-20 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-20 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </label>
 

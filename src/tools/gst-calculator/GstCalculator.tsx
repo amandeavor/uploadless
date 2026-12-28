@@ -20,7 +20,7 @@ export default function GstCalculator() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
         <div className="inline-flex rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-1">
           {[
             { id: "exclusive" as const, label: "Add GST (Exclusive)" },
@@ -50,7 +50,7 @@ export default function GstCalculator() {
               step="any"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+              className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
             />
           </label>
           <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
@@ -62,7 +62,7 @@ export default function GstCalculator() {
                 step="any"
                 value={rate}
                 onChange={(e) => setRate(e.target.value)}
-                className="min-w-[84px] flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+                className="min-w-[84px] flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
               />
               {["5", "12", "18", "28"].map((preset) => (
                 <button

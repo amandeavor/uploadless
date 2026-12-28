@@ -91,7 +91,7 @@ export default function TsvToCsv() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={12}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </div>
         <div className="space-y-2">

@@ -70,7 +70,7 @@ export default function TextToMorse() {
         onChange={(e) => setInput(e.target.value)}
         rows={4}
         placeholder={mode === "encode" ? "Type text to convert to Morse code..." : "Use / between words, spaces between letters"}
-        className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+        className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-sm text-[var(--color-text-primary)] outline-none"
       />
       <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4 font-mono text-sm tracking-wider text-[var(--color-text-primary)] break-words">
         {output || "—"}

@@ -53,12 +53,12 @@ export default function CssGradientGenerator() {
   return (
     <div className="space-y-6">
       <div
-        className="h-56 w-full rounded-2xl border border-[var(--color-border-primary)] transition-all"
+        className="h-56 w-full rounded-xl border border-[var(--color-border-primary)] transition-all"
         style={{ background: cssValue }}
         aria-label="Gradient live preview"
       />
 
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-5">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-1">
             {(["linear", "radial"] as const).map((t) => (

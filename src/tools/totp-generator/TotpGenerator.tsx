@@ -81,11 +81,11 @@ export default function TotpGenerator() {
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
           placeholder="Enter Base32 secret..."
-          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-sm tracking-wider text-[var(--color-text-primary)] outline-none"
+          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-sm tracking-wider text-[var(--color-text-primary)] outline-none"
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-6">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">6-Digit TOTP Code</p>
           <p className="mt-1 font-mono text-4xl font-bold tracking-[0.22em] text-[var(--color-text-primary)]">

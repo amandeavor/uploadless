@@ -52,7 +52,7 @@ export default function PassphraseGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
         <div className="flex flex-wrap items-center gap-3">
           <p className="flex-1 break-all font-mono text-lg font-semibold text-[var(--color-text-primary)] sm:text-xl">
             {phrase}
@@ -79,7 +79,7 @@ export default function PassphraseGenerator() {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 text-xs text-[var(--color-text-secondary)]">
+      <div className="flex flex-wrap items-center gap-5 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 text-xs text-[var(--color-text-secondary)]">
         <label className="flex items-center gap-2">
           <span>Words: {wordCount}</span>
           <input

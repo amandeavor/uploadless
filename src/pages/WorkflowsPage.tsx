@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, Copy, Download, ShieldCheck, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "@/components/seo/SeoHead";
+import { buildBrandPalette, contrastRatio, toSlug } from "@/lib/phase2Engines";
 import { cn } from "@/lib/utils";
+import { useToastStore } from "@/stores/toastStore";
 
 type OutputFormat = "image/webp" | "image/jpeg" | "image/png";
-type ActivePipeline = "image" | "text";
+type ActivePipeline = "image" | "text" | "brand";
 
 const FORMAT_EXT: Record<OutputFormat, string> = {
   "image/webp": "webp",
@@ -19,16 +21,6 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function toSlug(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-}
-
 function toBase64Utf8(text: string): string {
   const bytes = new TextEncoder().encode(text);
   let binary = "";
@@ -36,8 +28,17 @@ function toBase64Utf8(text: string): string {
   return btoa(binary);
 }
 
+function wcagBadge(ratio: number | null): string {
+  if (ratio === null) return "—";
+  if (ratio >= 7) return `${ratio.toFixed(1)}:1 AAA`;
+  if (ratio >= 4.5) return `${ratio.toFixed(1)}:1 AA`;
+  if (ratio >= 3) return `${ratio.toFixed(1)}:1 AA Large`;
+  return `${ratio.toFixed(1)}:1 Low`;
+}
+
 export function WorkflowsPage() {
   const [activePipeline, setActivePipeline] = useState<ActivePipeline>("image");
+  const notify = useToastStore((state) => state.notify);
 
   // ─── Image Publish Pipeline ─────────────────────────
   const [sourceFile, setSourceFile] = useState<File | null>(null);
@@ -100,6 +101,7 @@ export function WorkflowsPage() {
         height,
         filename: `${baseName}-clean.${FORMAT_EXT[format]}`,
       });
+      notify("Pipeline complete — EXIF stripped");
     } catch (err) {
       setImageError(err instanceof Error ? err.message : "Could not process this image.");
     } finally {
@@ -153,10 +155,20 @@ export function WorkflowsPage() {
     };
   }, [text]);
 
-  const copy = (value: string, id: string) => {
+  // ─── Brand Token Kit Pipeline ───────────────────────
+  const [brandHex, setBrandHex] = useState("#b64e32");
+  const brandPalette = useMemo(() => buildBrandPalette(brandHex), [brandHex]);
+  const brandCss = useMemo(
+    () =>
+      `:root {\n${brandPalette.map((s) => `  ${s.token}: ${s.hex}; /* ${s.label} */`).join("\n")}\n}`,
+    [brandPalette],
+  );
+
+  const copy = (value: string, id: string, label = "Copied to clipboard") => {
     if (!value) return;
     void navigator.clipboard.writeText(value).catch(() => {});
     setCopiedId(id);
+    notify(label);
     window.setTimeout(() => setCopiedId(null), 1400);
   };
 
@@ -171,14 +183,14 @@ export function WorkflowsPage() {
         metadata={{
           title: "Local Workflows — Chain Browser Tools | Uploadless",
           description:
-            "Run multi-step image optimization (resize, convert, compress, strip EXIF) and text/JSON transforms together completely offline in your browser.",
+            "Run multi-step image optimization (resize, convert, compress, strip EXIF), text/JSON transforms, and brand token contrast checks completely offline.",
           keywords: [
             "Uploadless",
             "local workflows",
             "tool chaining",
             "batch image optimizer",
             "strip exif offline",
-            "json base64 sha256",
+            "wcag palette generator",
           ],
           path: "/workflows",
         }}
@@ -188,7 +200,7 @@ export function WorkflowsPage() {
         {/* Editorial Header — matches HomePage & ToolsPage */}
         <header>
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
-            Workflows · 2 Local Pipelines ·{" "}
+            Workflows · 3 Local Pipelines ·{" "}
             <span className="text-[var(--color-sage)]">Zero Uploads</span>
           </p>
 
@@ -199,8 +211,8 @@ export function WorkflowsPage() {
                 <em className="italic text-[var(--color-accent-brand)]">in one pass.</em>
               </h1>
               <p className="mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
-                Skip hopping between tabs. Run common multi-step image and data workflows directly
-                inside your browser with no server queues.
+                Skip hopping between tabs. Run common multi-step image, data, and design token
+                workflows directly inside your browser.
               </p>
             </div>
 
@@ -213,7 +225,7 @@ export function WorkflowsPage() {
             </Link>
           </div>
 
-          {/* Underline tabs — identical pattern to ToolsPage */}
+          {/* Underline tabs */}
           <div className="mt-9 border-b border-[var(--color-border-primary)]">
             <div
               role="tablist"
@@ -221,8 +233,9 @@ export function WorkflowsPage() {
               className="flex items-center gap-2 overflow-x-auto pb-px"
             >
               {[
-                { id: "image" as const, num: "01", label: "Image Publish Pipeline" },
+                { id: "image" as const, num: "01", label: "Image Publish" },
                 { id: "text" as const, num: "02", label: "Text & Dev Inspector" },
+                { id: "brand" as const, num: "03", label: "Brand Token Kit" },
               ].map((tab) => {
                 const isSelected = activePipeline === tab.id;
                 return (
@@ -248,7 +261,7 @@ export function WorkflowsPage() {
           </div>
         </header>
 
-        {/* Pipeline Content — flat hairline editorial grid */}
+        {/* 01 · Image Publish Pipeline */}
         {activePipeline === "image" ? (
           <section className="mt-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -369,6 +382,7 @@ export function WorkflowsPage() {
                     <a
                       href={result.url}
                       download={result.filename}
+                      onClick={() => notify(`Downloading ${result.filename}`)}
                       className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent-brand)]/55"
                     >
                       <Download className="h-3.5 w-3.5" />
@@ -388,7 +402,10 @@ export function WorkflowsPage() {
               </div>
             </div>
           </section>
-        ) : (
+        ) : null}
+
+        {/* 02 · Text & Dev Inspector */}
+        {activePipeline === "text" ? (
           <section className="mt-8">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -438,7 +455,7 @@ export function WorkflowsPage() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => copy(item.value, item.id)}
+                      onClick={() => copy(item.value, item.id, `${item.label} copied`)}
                       aria-label={`Copy ${item.label}`}
                       className="shrink-0 rounded-lg border border-[var(--color-border-primary)] p-2 text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
                     >
@@ -460,7 +477,7 @@ export function WorkflowsPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => copy(textOutputs.formattedJson, "json")}
+                      onClick={() => copy(textOutputs.formattedJson, "json", "Formatted JSON copied")}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                     >
                       {copiedId === "json" ? (
@@ -478,7 +495,98 @@ export function WorkflowsPage() {
               ) : null}
             </div>
           </section>
-        )}
+        ) : null}
+
+        {/* 03 · Brand Token Kit */}
+        {activePipeline === "brand" ? (
+          <section className="mt-8">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="home-hero-serif text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[1.75rem]">
+                  Base color → palette → WCAG contrast → CSS tokens.
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                  Pick a brand color to generate a 5-step scale and verify readability on both dark obsidian and parchment.
+                </p>
+              </div>
+              <label className="flex h-10 items-center gap-3 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 text-xs text-[var(--color-text-secondary)]">
+                Base
+                <input
+                  type="color"
+                  aria-label="Pick base brand color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(brandHex) ? brandHex : "#b64e32"}
+                  onChange={(e) => setBrandHex(e.target.value)}
+                  className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent"
+                />
+                <input
+                  type="text"
+                  aria-label="Base brand hex code"
+                  value={brandHex}
+                  onChange={(e) => setBrandHex(e.target.value)}
+                  className="w-20 bg-transparent font-mono text-xs text-[var(--color-text-primary)] outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)]">
+              <div className="grid grid-cols-1 gap-px bg-[var(--color-border-primary)] sm:grid-cols-5">
+                {brandPalette.map((swatch) => {
+                  const onDark = contrastRatio(swatch.hex, "#0c0c0b");
+                  const onLight = contrastRatio(swatch.hex, "#f5f2eb");
+                  return (
+                    <button
+                      key={swatch.token}
+                      type="button"
+                      onClick={() => copy(swatch.hex, swatch.token, `${swatch.hex.toUpperCase()} copied`)}
+                      className="flex flex-col bg-[var(--color-bg-card)] text-left transition-colors hover:bg-[var(--color-bg-primary)]"
+                    >
+                      <div className="h-24 w-full" style={{ backgroundColor: swatch.hex }} />
+                      <div className="space-y-1.5 p-3.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                            {swatch.label}
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-[var(--color-text-primary)]">
+                            {swatch.hex.toUpperCase()}
+                          </span>
+                        </div>
+                        <p className="font-mono text-[10px] text-[var(--color-text-secondary)]">
+                          Dark: {wcagBadge(onDark)}
+                        </p>
+                        <p className="font-mono text-[10px] text-[var(--color-text-secondary)]">
+                          Light: {wcagBadge(onLight)}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="border-t border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-5">
+                <div className="mb-2 flex items-center justify-between">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
+                    CSS Variables
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => copy(brandCss, "brand-css", "CSS variables copied")}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                  >
+                    {copiedId === "brand-css" ? (
+                      <Check className="h-3 w-3 text-[var(--color-sage)]" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    {copiedId === "brand-css" ? "Copied" : "Copy CSS"}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-text-primary)]">
+                  {brandCss}
+                </pre>
+              </div>
+            </div>
+          </section>
+        ) : null}
       </div>
     </>
   );

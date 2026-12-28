@@ -60,7 +60,7 @@ export default function JsonDiff() {
             value={left}
             onChange={(e) => setLeft(e.target.value)}
             rows={10}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </div>
         <div className="space-y-2">
@@ -69,7 +69,7 @@ export default function JsonDiff() {
             value={right}
             onChange={(e) => setRight(e.target.value)}
             rows={10}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </div>
       </div>
@@ -79,7 +79,7 @@ export default function JsonDiff() {
           {result.error}
         </p>
       ) : (
-        <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+        <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
           <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
             {result.diffs.length} difference{result.diffs.length === 1 ? "" : "s"}
           </p>

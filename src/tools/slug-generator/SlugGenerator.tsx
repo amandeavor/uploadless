@@ -41,7 +41,7 @@ export default function SlugGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 space-y-4">
         <label className="block space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>Title or Text</span>
           <input
@@ -49,7 +49,7 @@ export default function SlugGenerator() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Enter a title to turn into a clean URL slug..."
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
 

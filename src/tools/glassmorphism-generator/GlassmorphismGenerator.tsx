@@ -36,7 +36,7 @@ export default function GlassmorphismGenerator() {
   return (
     <div className="space-y-6">
       <div
-        className="flex h-64 items-center justify-center rounded-2xl border border-[var(--color-border-primary)] p-8"
+        className="flex h-64 items-center justify-center rounded-xl border border-[var(--color-border-primary)] p-8"
         style={{
           background:
             "radial-gradient(circle at 22% 25%, #d46a4a 0%, transparent 45%), radial-gradient(circle at 78% 75%, #6fb092 0%, transparent 48%), #181715",
@@ -61,7 +61,7 @@ export default function GlassmorphismGenerator() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
         {[
           { label: "Backdrop Blur", val: blur, set: setBlur, min: 0, max: 32, step: 1, fmt: `${blur}px` },
           { label: "Surface Opacity", val: opacity, set: setOpacity, min: 0, max: 0.7, step: 0.01, fmt: `${Math.round(opacity * 100)}%` },

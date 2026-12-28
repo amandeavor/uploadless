@@ -32,7 +32,7 @@ export default function UuidGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4 text-xs text-[var(--color-text-secondary)]">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4 text-xs text-[var(--color-text-secondary)]">
         <label className="flex items-center gap-2">
           <span>Quantity</span>
           <input
@@ -45,7 +45,7 @@ export default function UuidGenerator() {
               setCount(n);
               regenerate(n, uppercase, noDashes);
             }}
-            className="w-20 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-20 rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
         </label>
 

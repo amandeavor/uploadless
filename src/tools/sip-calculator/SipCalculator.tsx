@@ -28,7 +28,7 @@ export default function SipCalculator() {
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-3">
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>Monthly Investment</span>
           <input
@@ -36,7 +36,7 @@ export default function SipCalculator() {
             min="0"
             value={monthly}
             onChange={(e) => setMonthly(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
@@ -47,7 +47,7 @@ export default function SipCalculator() {
             step="0.1"
             value={rate}
             onChange={(e) => setRate(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
@@ -58,7 +58,7 @@ export default function SipCalculator() {
             step="1"
             value={years}
             onChange={(e) => setYears(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
       </div>

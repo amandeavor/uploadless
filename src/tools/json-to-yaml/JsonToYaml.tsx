@@ -143,7 +143,7 @@ export default function JsonToYaml() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           rows={12}
-          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
+          className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] outline-none"
         />
         <textarea
           readOnly

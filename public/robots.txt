@@ -4,4 +4,4 @@ Disallow: /404
 Host: getuploadless.vercel.app
 Sitemap: https://getuploadless.vercel.app/sitemap.xml
 # LLM Index: https://getuploadless.vercel.app/llms.txt
-# Generated: 2026-12-27
+# Generated: 2026-12-28

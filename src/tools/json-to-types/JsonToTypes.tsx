@@ -73,7 +73,7 @@ export default function JsonToTypes() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-3 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-4 py-3">
+      <div className="flex items-center gap-3 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-4 py-3">
         <label className="text-xs font-medium text-[var(--color-text-secondary)]" htmlFor="root-iface-name">
           Root Interface Name
         </label>
@@ -82,7 +82,7 @@ export default function JsonToTypes() {
           type="text"
           value={rootName}
           onChange={(e) => setRootName(e.target.value)}
-          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-1.5 font-mono text-xs text-[var(--color-text-primary)] outline-none"
         />
       </div>
 
@@ -93,7 +93,7 @@ export default function JsonToTypes() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={14}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-xs text-[var(--color-text-primary)] outline-none"
           />
           {result.error ? <p className="text-xs text-red-400">{result.error}</p> : null}
         </div>

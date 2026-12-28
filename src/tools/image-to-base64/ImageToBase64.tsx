@@ -26,7 +26,7 @@ export default function ImageToBase64() {
 
   return (
     <div className="space-y-5">
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-6 py-10 text-center transition-colors hover:border-[var(--color-accent-brand)]">
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-6 py-10 text-center transition-colors hover:border-[var(--color-accent-brand)]">
         <Upload className="h-6 w-6 text-[var(--color-accent-brand)]" />
         <p className="text-sm font-medium text-[var(--color-text-primary)]">
           {fileName || "Drop or choose an image (stays on your device)"}
@@ -42,7 +42,7 @@ export default function ImageToBase64() {
 
       {dataUri ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-4">
             <img src={dataUri} alt={fileName} className="h-20 w-20 rounded-xl border border-[var(--color-border-primary)] object-contain" />
             <div className="space-y-1 text-xs text-[var(--color-text-secondary)]">
               <p className="font-semibold text-[var(--color-text-primary)]">{fileName}</p>
@@ -82,7 +82,7 @@ export default function ImageToBase64() {
             readOnly
             value={dataUri}
             rows={5}
-            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] p-4 font-mono text-[11px] text-[var(--color-text-primary)] outline-none"
+            className="w-full resize-y rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] p-4 font-mono text-[11px] text-[var(--color-text-primary)] outline-none"
           />
         </div>
       ) : null}

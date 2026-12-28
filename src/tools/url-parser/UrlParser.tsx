@@ -35,14 +35,14 @@ export default function UrlParser() {
           value={urlStr}
           onChange={(e) => setUrlStr(e.target.value)}
           placeholder="https://example.com/path?foo=bar#hash"
-          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+          className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-xs text-[var(--color-text-primary)] outline-none"
         />
         {parsed.error ? <p className="text-xs text-red-400">{parsed.error}</p> : null}
       </div>
 
       {!parsed.error ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+          <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
             <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
               Components
             </p>
@@ -56,7 +56,7 @@ export default function UrlParser() {
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+          <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
             <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-sage)]">
               Query Parameters ({parsed.params.length})
             </p>

@@ -47,7 +47,7 @@ export default function CidrCalculator() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+      <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
         <label className="block space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>IPv4 CIDR Block</span>
           <input
@@ -55,7 +55,7 @@ export default function CidrCalculator() {
             value={cidr}
             onChange={(e) => setCidr(e.target.value)}
             placeholder="192.168.1.0/24"
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 font-mono text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
       </div>

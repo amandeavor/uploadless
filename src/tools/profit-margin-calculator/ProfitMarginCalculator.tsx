@@ -16,7 +16,7 @@ export default function ProfitMarginCalculator() {
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5 sm:grid-cols-2">
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
           <span>Cost Price</span>
           <input
@@ -25,7 +25,7 @@ export default function ProfitMarginCalculator() {
             step="any"
             value={cost}
             onChange={(e) => setCost(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
         <label className="space-y-2 text-xs text-[var(--color-text-secondary)]">
@@ -36,7 +36,7 @@ export default function ProfitMarginCalculator() {
             step="any"
             value={revenue}
             onChange={(e) => setRevenue(e.target.value)}
-            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
+            className="w-full rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-3 text-sm text-[var(--color-text-primary)] outline-none"
           />
         </label>
       </div>

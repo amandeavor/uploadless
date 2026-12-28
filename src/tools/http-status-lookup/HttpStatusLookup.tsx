@@ -49,7 +49,7 @@ export default function HttpStatusLookup() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search code or meaning (e.g. 429, timeout, redirect)..."
-          className="min-w-[240px] flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] outline-none"
+          className="min-w-[240px] flex-1 rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] outline-none"
         />
         <div className="flex flex-wrap gap-1.5">
           {["all", "1xx", "2xx", "3xx", "4xx", "5xx"].map((g) => (
@@ -69,7 +69,7 @@ export default function HttpStatusLookup() {
         </div>
       </div>
 
-      <div className="divide-y divide-[var(--color-border-primary)] overflow-hidden rounded-2xl border border-[var(--color-border-primary)]">
+      <div className="divide-y divide-[var(--color-border-primary)] overflow-hidden rounded-xl border border-[var(--color-border-primary)]">
         {filtered.map((item) => (
           <div key={item.code} className="flex flex-col gap-1 bg-[var(--color-bg-card)] px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
             <span className="w-14 shrink-0 font-mono text-sm font-bold text-[var(--color-accent-brand)]">{item.code}</span>

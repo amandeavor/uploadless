@@ -40,7 +40,7 @@ export default function UnitPriceCalculator() {
         {results.map((item) => (
           <div
             key={item.id}
-            className={`space-y-3 rounded-2xl border p-4 ${
+            className={`space-y-3 rounded-xl border p-4 ${
               item.isBest
                 ? "border-[var(--color-sage)] bg-[var(--color-bg-card)]"
                 : "border-[var(--color-border-primary)] bg-[var(--color-bg-card)]"
@@ -67,7 +67,7 @@ export default function UnitPriceCalculator() {
                   type="number"
                   value={item.price}
                   onChange={(e) => update(item.id, "price", e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+                  className="w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
                 />
               </label>
               <label className="space-y-1 text-xs text-[var(--color-text-secondary)]">
@@ -76,7 +76,7 @@ export default function UnitPriceCalculator() {
                   type="number"
                   value={item.qty}
                   onChange={(e) => update(item.id, "qty", e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-input)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
+                  className="w-full rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] px-3 py-2 font-mono text-xs text-[var(--color-text-primary)] outline-none"
                 />
               </label>
             </div>
