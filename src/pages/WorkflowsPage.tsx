@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Copy, Download, ShieldCheck, Upload } from "lucide-react";
+import { ArrowRight, Check, Copy, Download, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { buildBrandPalette, contrastRatio, toSlug } from "@/lib/phase2Engines";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useToastStore } from "@/stores/toastStore";
 
 type OutputFormat = "image/webp" | "image/jpeg" | "image/png";
-type ActivePipeline = "image" | "text" | "brand";
+type ActivePipeline = "image" | "text" | "brand" | "pdf";
 
 const FORMAT_EXT: Record<OutputFormat, string> = {
   "image/webp": "webp",
@@ -110,7 +110,7 @@ export function WorkflowsPage() {
   };
 
   // ─── Text & Dev Inspector Pipeline ──────────────────
-  const [text, setText] = useState('{"app":"Uploadless","local":true,"tools":108}');
+  const [text, setText] = useState('{"app":"Uploadless","local":true,"tools":120}');
   const [sha256, setSha256] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -164,6 +164,60 @@ export function WorkflowsPage() {
     [brandPalette],
   );
 
+  // ─── PDF Prep Pipeline ──────────────────────────────
+  const [pdfFiles, setPdfFiles] = useState<File[]>([]);
+  const [pdfRotation, setPdfRotation] = useState<0 | 90 | 180 | 270>(0);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
+  const [pdfOutput, setPdfOutput] = useState<{ url: string; bytes: number; pages: number } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    return () => {
+      if (pdfOutput?.url) URL.revokeObjectURL(pdfOutput.url);
+    };
+  }, [pdfOutput?.url]);
+
+  const runPdfPipeline = async () => {
+    if (pdfFiles.length === 0) return;
+    setPdfBusy(true);
+    setPdfError(null);
+    try {
+      const { PDFDocument, degrees } = await import("pdf-lib");
+      const merged = await PDFDocument.create();
+      for (const file of pdfFiles) {
+        const bytes = await file.arrayBuffer();
+        const doc = await PDFDocument.load(bytes, { ignoreEncryption: false });
+        const copied = await merged.copyPages(doc, doc.getPageIndices());
+        for (const page of copied) {
+          if (pdfRotation !== 0) {
+            const current = page.getRotation().angle;
+            page.setRotation(degrees((current + pdfRotation) % 360));
+          }
+          merged.addPage(page);
+        }
+      }
+      const saved = await merged.save();
+      if (pdfOutput?.url) URL.revokeObjectURL(pdfOutput.url);
+      const blob = new Blob([saved as BlobPart], { type: "application/pdf" });
+      setPdfOutput({
+        url: URL.createObjectURL(blob),
+        bytes: blob.size,
+        pages: merged.getPageCount(),
+      });
+      notify(`Merged ${merged.getPageCount()} pages locally`);
+    } catch (err) {
+      setPdfError(
+        err instanceof Error
+          ? err.message
+          : "Could not process PDFs. Check if any file is password-protected.",
+      );
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
   const copy = (value: string, id: string, label = "Copied to clipboard") => {
     if (!value) return;
     void navigator.clipboard.writeText(value).catch(() => {});
@@ -200,7 +254,7 @@ export function WorkflowsPage() {
         {/* Editorial Header — matches HomePage & ToolsPage */}
         <header>
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
-            Workflows · 3 Local Pipelines ·{" "}
+            Workflows · 4 Local Pipelines ·{" "}
             <span className="text-[var(--color-sage)]">Zero Uploads</span>
           </p>
 
@@ -236,6 +290,7 @@ export function WorkflowsPage() {
                 { id: "image" as const, num: "01", label: "Image Publish" },
                 { id: "text" as const, num: "02", label: "Text & Dev Inspector" },
                 { id: "brand" as const, num: "03", label: "Brand Token Kit" },
+                { id: "pdf" as const, num: "04", label: "PDF Prep" },
               ].map((tab) => {
                 const isSelected = activePipeline === tab.id;
                 return (
@@ -583,6 +638,149 @@ export function WorkflowsPage() {
                 <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-text-primary)]">
                   {brandCss}
                 </pre>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* 04 · PDF Prep Pipeline */}
+        {activePipeline === "pdf" ? (
+          <section className="mt-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="home-hero-serif text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[1.75rem]">
+                  Merge &amp; rotate PDFs in one pass.
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                  Combine multiple PDFs, apply optional page rotation, and export cleanly using client-side pdf-lib.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-sage)]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                On-device pdf-lib
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-border-primary)] lg:grid-cols-12">
+              <div className="space-y-4 bg-[var(--color-bg-card)] p-6 lg:col-span-6">
+                <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-border-hover)] bg-[var(--color-bg-primary)] px-5 py-8 text-center transition-colors hover:border-[var(--color-accent-brand)]/60">
+                  <Upload className="h-5 w-5 text-[var(--color-accent-brand)]" />
+                  <span className="text-sm font-medium text-[var(--color-text-primary)]">
+                    Add PDF files
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                    Select one or more .pdf files · Never uploaded
+                  </span>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    multiple
+                    onChange={(e) => {
+                      const incoming = Array.from(e.target.files ?? []);
+                      if (incoming.length > 0) {
+                        setPdfFiles((prev) => [...prev, ...incoming]);
+                        setPdfOutput(null);
+                        setPdfError(null);
+                      }
+                      e.target.value = "";
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+
+                {pdfFiles.length > 0 ? (
+                  <ul className="divide-y divide-[var(--color-border-primary)] rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)]">
+                    {pdfFiles.map((file, idx) => (
+                      <li key={`${file.name}-${idx}`} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
+                        <span className="truncate text-[var(--color-text-primary)]">{file.name}</span>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                            {formatBytes(file.size)}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${file.name}`}
+                            onClick={() => {
+                              setPdfFiles((prev) => prev.filter((_, i) => i !== idx));
+                              setPdfOutput(null);
+                            }}
+                            className="rounded p-1 text-[var(--color-text-muted)] hover:text-red-400"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                    Rotate pages
+                  </span>
+                  {([0, 90, 180, 270] as const).map((deg) => (
+                    <button
+                      key={deg}
+                      type="button"
+                      onClick={() => setPdfRotation(deg)}
+                      className={`rounded-lg px-3 py-1.5 font-mono text-xs ${
+                        pdfRotation === deg
+                          ? "bg-[var(--color-accent-brand)] text-white"
+                          : "border border-[var(--color-border-primary)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)]"
+                      }`}
+                    >
+                      {deg}°
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  disabled={pdfFiles.length === 0 || pdfBusy}
+                  onClick={() => void runPdfPipeline()}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-accent-brand)] px-5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-45"
+                >
+                  {pdfBusy ? "Merging locally..." : `Merge & export ${pdfFiles.length || ""} PDF`}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+
+                {pdfError ? <p className="text-xs text-red-400">{pdfError}</p> : null}
+              </div>
+
+              <div className="flex flex-col justify-center bg-[var(--color-bg-primary)] p-6 lg:col-span-6">
+                {pdfOutput ? (
+                  <div className="space-y-4">
+                    <div className="rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] p-5">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-sage)]">
+                        Ready to download
+                      </p>
+                      <p className="mt-2 font-mono text-2xl font-bold text-[var(--color-text-primary)]">
+                        {pdfOutput.pages} pages
+                      </p>
+                      <p className="mt-1 font-mono text-xs text-[var(--color-text-secondary)]">
+                        {formatBytes(pdfOutput.bytes)} · rotation {pdfRotation}°
+                      </p>
+                    </div>
+                    <a
+                      href={pdfOutput.url}
+                      download="uploadless-merged.pdf"
+                      onClick={() => notify("Downloading uploadless-merged.pdf")}
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-border-hover)] bg-[var(--color-bg-card)] px-4 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent-brand)]/55"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Download uploadless-merged.pdf
+                    </a>
+                  </div>
+                ) : (
+                  <div className="py-10 text-center">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+                      Output summary
+                    </p>
+                    <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+                      Add one or more PDFs and run the pipeline to merge and rotate locally.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </section>

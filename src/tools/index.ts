@@ -121,6 +121,19 @@ const registry: Record<string, React.LazyExoticComponent<ComponentType>> = {
   "discount-calculator": lazy(() => import("./discount-calculator/DiscountCalculator")),
   "http-status-lookup": lazy(() => import("./http-status-lookup/HttpStatusLookup")),
   "image-to-base64": lazy(() => import("./image-to-base64/ImageToBase64")),
+  // Wave 3 (120 Total)
+  "border-radius-generator": lazy(() => import("./border-radius-generator/BorderRadiusGenerator")),
+  "css-clamp-generator": lazy(() => import("./css-clamp-generator/CssClampGenerator")),
+  "json-validator": lazy(() => import("./json-validator/JsonValidator")),
+  "query-string-builder": lazy(() => import("./query-string-builder/QueryStringBuilder")),
+  "readability-checker": lazy(() => import("./readability-checker/ReadabilityChecker")),
+  "date-diff-calculator": lazy(() => import("./date-diff-calculator/DateDiffCalculator")),
+  "token-generator": lazy(() => import("./token-generator/TokenGenerator")),
+  "random-generator": lazy(() => import("./random-generator/RandomGenerator")),
+  "break-even-calculator": lazy(() => import("./break-even-calculator/BreakEvenCalculator")),
+  "freelance-rate-calculator": lazy(() => import("./freelance-rate-calculator/FreelanceRateCalculator")),
+  "number-base-converter": lazy(() => import("./number-base-converter/NumberBaseConverter")),
+  "pomodoro-timer": lazy(() => import("./pomodoro-timer/PomodoroTimer")),
 };
 
 export function getToolComponent(

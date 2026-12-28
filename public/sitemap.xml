@@ -175,7 +175,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getuploadless.vercel.app/tool/border-radius-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getuploadless.vercel.app/tool/box-shadow-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/break-even-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -223,6 +235,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getuploadless.vercel.app/tool/css-clamp-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getuploadless.vercel.app/tool/css-gradient-generator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -247,6 +265,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getuploadless.vercel.app/tool/date-diff-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getuploadless.vercel.app/tool/discount-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -266,6 +290,12 @@
   </url>
   <url>
     <loc>https://getuploadless.vercel.app/tool/frame-extractor</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/freelance-rate-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -391,6 +421,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getuploadless.vercel.app/tool/json-validator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getuploadless.vercel.app/tool/jwt-decoder</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -440,6 +476,12 @@
   </url>
   <url>
     <loc>https://getuploadless.vercel.app/tool/mp4-to-mov</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/number-base-converter</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -541,6 +583,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getuploadless.vercel.app/tool/pomodoro-timer</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getuploadless.vercel.app/tool/profit-margin-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -554,6 +602,24 @@
   </url>
   <url>
     <loc>https://getuploadless.vercel.app/tool/qr-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/query-string-builder</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/random-generator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/readability-checker</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -656,6 +722,12 @@
   </url>
   <url>
     <loc>https://getuploadless.vercel.app/tool/tip-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getuploadless.vercel.app/tool/token-generator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
