@@ -37,6 +37,33 @@ const FEATURED_TOOL_IDS = [
   "loan-calculator",
 ] as const;
 
+const MOST_USED_GROUPS = [
+  {
+    index: "01",
+    heading: "PDF & Documents",
+    note: "Shrinking, combining, and converting files for email and upload portals.",
+    toolIds: ["pdf-compressor", "merge-pdf", "split-pdf", "pdf-to-word"],
+  },
+  {
+    index: "02",
+    heading: "Images & Photos",
+    note: "Hitting strict KB limits, swapping formats, and cleaning backgrounds locally.",
+    toolIds: ["image-compressor", "image-resizer", "heic-to-jpg", "background-remover"],
+  },
+  {
+    index: "03",
+    heading: "Dev & Security",
+    note: "Inspecting payloads, tokens, hashes, and credentials without server uploads.",
+    toolIds: ["json-formatter", "jwt-decoder", "hash-generator", "password-generator"],
+  },
+  {
+    index: "04",
+    heading: "Everyday Math",
+    note: "Quick planning for investments, taxes, loans, and Unix timestamps.",
+    toolIds: ["sip-calculator", "gst-calculator", "loan-calculator", "timestamp-converter"],
+  },
+] as const;
+
 const quickJumpTools: Tool[] = QUICK_JUMP_IDS.map((id) => getToolById(id)).filter(
   (tool): tool is Tool => Boolean(tool),
 );
@@ -219,6 +246,68 @@ export function HomePage() {
             </div>
           </section>
         ) : null}
+
+        {/* ── Most Used Tools (Everyday Essentials) ── */}
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
+          <div className="border-t border-[var(--color-border-primary)] pt-12 sm:pt-14">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+                  Most Used
+                </p>
+                <h2 className="home-section-serif mt-2 text-3xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-4xl">
+                  What people reach for most
+                </h2>
+              </div>
+              <Link
+                to="/workflows"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent-brand)]"
+              >
+                Chain them in Workflows
+                <ArrowRight className="h-4 w-4 transition-transform md:group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[var(--color-border-primary)] bg-[var(--color-border-primary)] sm:grid-cols-2 lg:grid-cols-4">
+              {MOST_USED_GROUPS.map((group) => (
+                <div
+                  key={group.index}
+                  className="flex flex-col justify-between bg-[var(--color-bg-card)] p-5"
+                >
+                  <div>
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-brand)]">
+                      {group.index}
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold text-[var(--color-text-primary)]">
+                      {group.heading}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                      {group.note}
+                    </p>
+                  </div>
+
+                  <ul className="mt-5 divide-y divide-[var(--color-border-primary)] border-t border-[var(--color-border-primary)]">
+                    {group.toolIds.map((id) => {
+                      const tool = getToolById(id);
+                      if (!tool) return null;
+                      return (
+                        <li key={tool.id}>
+                          <Link
+                            to={tool.path}
+                            className="group flex items-center justify-between gap-2 py-2.5 text-[13px] font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+                          >
+                            <span className="truncate">{tool.name}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-accent-brand)]" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ── 02 / Interactive Filterable Catalog Grid ── */}
         <section
