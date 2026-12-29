@@ -40,6 +40,16 @@ const WorkflowsPage = lazy(async () => {
   return { default: module.WorkflowsPage };
 });
 
+const PrivacyPage = lazy(async () => {
+  const module = await import("@/pages/PrivacyPage");
+  return { default: module.PrivacyPage };
+});
+
+const AboutPage = lazy(async () => {
+  const module = await import("@/pages/AboutPage");
+  return { default: module.AboutPage };
+});
+
 const NotFoundPage = lazy(async () => {
   const module = await import("@/pages/NotFoundPage");
   return { default: module.NotFoundPage };
@@ -70,6 +80,8 @@ function AppRoutes() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/workflows" element={<WorkflowsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -134,6 +134,13 @@ const registry: Record<string, React.LazyExoticComponent<ComponentType>> = {
   "freelance-rate-calculator": lazy(() => import("./freelance-rate-calculator/FreelanceRateCalculator")),
   "number-base-converter": lazy(() => import("./number-base-converter/NumberBaseConverter")),
   "pomodoro-timer": lazy(() => import("./pomodoro-timer/PomodoroTimer")),
+  // Studio Batch (126 Total)
+  "zip-creator": lazy(() => import("./zip-creator/ZipCreator")),
+  "zip-extractor": lazy(() => import("./zip-extractor/ZipExtractor")),
+  "svg-to-png": lazy(() => import("./svg-to-png/SvgToPng")),
+  "images-to-pdf": lazy(() => import("./images-to-pdf/ImagesToPdf")),
+  "pdf-watermark": lazy(() => import("./pdf-watermark/PdfWatermark")),
+  "invoice-generator": lazy(() => import("./invoice-generator/InvoiceGenerator")),
 };
 
 export function getToolComponent(

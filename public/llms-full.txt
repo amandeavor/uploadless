@@ -1,6 +1,6 @@
 # Uploadless Full Index
 
-Generated for AI and search consumption. Total tools: 120.
+Generated for AI and search consumption. Total tools: 126.
 
 ## All Tools
 - PNG to JPG: https://getuploadless.vercel.app/tool/png-to-jpg
@@ -243,6 +243,18 @@ Generated for AI and search consumption. Total tools: 120.
   Convert seamlessly between binary, octal, decimal, and hex using BigInt
 - Pomodoro Focus Timer: https://getuploadless.vercel.app/tool/pomodoro-timer
   Simple offline focus, short break, and long break timer with session tracking
+- ZIP Creator: https://getuploadless.vercel.app/tool/zip-creator
+  Package multiple local files into a compressed .zip archive with zero uploads
+- ZIP Extractor: https://getuploadless.vercel.app/tool/zip-extractor
+  Inspect and extract individual files from local .zip archives offline
+- SVG to PNG: https://getuploadless.vercel.app/tool/svg-to-png
+  Rasterize SVG markup to crisp 1×, 2×, or 4× PNG images right in your browser
+- Images to PDF: https://getuploadless.vercel.app/tool/images-to-pdf
+  Combine JPG, PNG, and WebP images into a clean A4, Letter, or fit-size PDF
+- PDF Watermark: https://getuploadless.vercel.app/tool/pdf-watermark
+  Stamp custom text watermarks across every page of a PDF locally
+- Invoice Generator: https://getuploadless.vercel.app/tool/invoice-generator
+  Create itemized invoices with tax and currency and export clean PDFs offline
 
 ## Published Blog Posts
 - How to Compress a PDF Online Without Uploading It: https://getuploadless.vercel.app/blog/compress-pdf-online-without-uploading

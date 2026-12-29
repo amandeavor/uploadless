@@ -32,17 +32,18 @@ export function Footer() {
             <Link to="/tools" className="transition-colors hover:text-[var(--color-accent-brand)]">
               Full Index
             </Link>
+            <Link to="/workflows" className="transition-colors hover:text-[var(--color-accent-brand)]">
+              Workflows
+            </Link>
             <Link to="/blog" className="transition-colors hover:text-[var(--color-accent-brand)]">
               Notes
             </Link>
-            <a
-              href="https://amandeavor.pages.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[var(--color-accent-brand)]"
-            >
-              Amandeavor
-            </a>
+            <Link to="/about" className="transition-colors hover:text-[var(--color-accent-brand)]">
+              About
+            </Link>
+            <Link to="/privacy" className="transition-colors hover:text-[var(--color-accent-brand)]">
+              Privacy
+            </Link>
             <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
               © {currentYear}
             </span>

@@ -159,7 +159,7 @@ function getMetadata(route: string): SeoMetadata {
     return {
       title: "Local Workflows — Chain Browser Tools | Uploadless",
       description:
-        "Run multi-step image optimization (resize, convert, compress, strip EXIF) and text/JSON transforms together completely offline in your browser.",
+        "Run multi-step image optimization (resize, convert, compress, strip EXIF), text/JSON transforms, and PDF prep together completely offline.",
       keywords: [
         "Uploadless",
         "local workflows",
@@ -169,6 +169,26 @@ function getMetadata(route: string): SeoMetadata {
         "json base64 sha256",
       ],
       path: "/workflows",
+    };
+  }
+
+  if (route === "/privacy") {
+    return {
+      title: "Privacy — Zero-Upload Local Processing | Uploadless",
+      description:
+        "How Uploadless keeps your files private: every PDF, image, archive, crypto, and data tool executes locally in your browser with zero file uploads.",
+      keywords: ["Uploadless privacy", "zero upload tools", "client-side privacy", "offline browser tools"],
+      path: "/privacy",
+    };
+  }
+
+  if (route === "/about") {
+    return {
+      title: "About Uploadless — Quiet Local Utility Workshop",
+      description:
+        "Learn about Uploadless, an independent browser-native utility suite built by Aman Awasthi (Amandeavor) for fast, private, zero-upload workflows.",
+      keywords: ["About Uploadless", "Amandeavor", "Aman Awasthi", "private online tools"],
+      path: "/about",
     };
   }
 
