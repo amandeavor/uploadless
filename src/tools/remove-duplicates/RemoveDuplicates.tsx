@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState, useDeferredValue } from "react";
 import { Copy, Check, Download } from "lucide-react";
 
@@ -68,7 +69,7 @@ export default function RemoveDuplicates() {
 
   async function handleCopy() {
     if (!processed.output) return;
-    await void navigator.clipboard.writeText(processed.output).catch(() => {});
+    await void copyWithToast(processed.output);
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

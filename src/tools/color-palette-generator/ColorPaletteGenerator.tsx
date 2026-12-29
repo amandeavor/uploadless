@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -98,7 +99,7 @@ export default function ColorPaletteGenerator() {
   );
 
   const copyText = (text: string, id: string) => {
-    void navigator.clipboard.writeText(text).catch(() => {});
+    void copyWithToast(text);
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1500);
   };

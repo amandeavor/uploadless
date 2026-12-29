@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 
@@ -48,7 +49,7 @@ export default function SvgOptimizer() {
   const savings = originalBytes > 0 ? Math.max(0, ((originalBytes - optimizedBytes) / originalBytes) * 100) : 0;
 
   const handleCopy = () => {
-    void navigator.clipboard.writeText(output).catch(() => {});
+    void copyWithToast(output);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

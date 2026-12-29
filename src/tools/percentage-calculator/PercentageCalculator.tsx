@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 
@@ -57,7 +58,7 @@ export default function PercentageCalculator() {
 
   function handleCopy() {
     if (!result) return;
-    void navigator.clipboard.writeText(`${result.label} = ${result.value}`).catch(() => {});
+    void copyWithToast(`${result.label} = ${result.value}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

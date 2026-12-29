@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Check, Copy } from "lucide-react";
 
@@ -39,7 +40,7 @@ export default function TextToMorse() {
   };
 
   const copy = () => {
-    void navigator.clipboard.writeText(output).catch(() => {});
+    void copyWithToast(output);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

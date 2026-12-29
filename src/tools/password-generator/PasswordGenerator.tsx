@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState, useCallback } from "react";
 import { Copy, Check, RefreshCw } from "lucide-react";
 
@@ -64,7 +65,7 @@ export default function PasswordGenerator() {
   }
 
   function handleCopy() {
-    void navigator.clipboard.writeText(password).catch(() => {});
+    void copyWithToast(password);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState, useDeferredValue } from "react";
 import { Copy, Check, WandSparkles } from "lucide-react";
 
@@ -83,7 +84,7 @@ export default function FindReplace() {
 
   async function handleCopy() {
     if (!result.output) return;
-    await void navigator.clipboard.writeText(result.output).catch(() => {});
+    await void copyWithToast(result.output);
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

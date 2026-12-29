@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Check, Copy } from "lucide-react";
 
@@ -111,7 +112,7 @@ export default function JsonToYaml() {
   };
 
   const copyOutput = () => {
-    void navigator.clipboard.writeText(result.text).catch(() => {});
+    void copyWithToast(result.text);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

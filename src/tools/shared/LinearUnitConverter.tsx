@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Copy, Check } from "lucide-react";
 
@@ -85,7 +86,7 @@ export function LinearUnitConverter({
   async function handleCopy() {
     if (!result || !hasValidAmount) return;
     const sentence = `${formatNumber(parsedAmount)} ${fromUnit.symbol} = ${result} ${toUnit.symbol}`;
-    await void navigator.clipboard.writeText(sentence).catch(() => {});
+    await void copyWithToast(sentence);
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

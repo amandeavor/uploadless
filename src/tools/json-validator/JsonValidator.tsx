@@ -49,6 +49,22 @@ export default function JsonValidator() {
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={() => setInput('{\n  "name": "Uploadless",\n  "tools": 120,\n  "offline": true\n}')}
+          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Load sample
+        </button>
+        <button
+          type="button"
+          onClick={() => setInput("")}
+          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Clear
+        </button>
+      </div>
       <textarea
         value={input}
         onChange={(e) => setInput(e.target.value)}

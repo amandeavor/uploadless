@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Copy, Check } from "lucide-react";
 
@@ -125,7 +126,7 @@ export default function ColorPicker() {
   const hsl = useMemo(() => rgbToHsl(color), [color]);
 
   async function copyValue(label: string, value: string) {
-    await void navigator.clipboard.writeText(value).catch(() => {});
+    await void copyWithToast(value);
     setCopied(label);
     setTimeout(() => setCopied(null), 1200);
   }

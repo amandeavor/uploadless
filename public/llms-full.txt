@@ -253,6 +253,8 @@ Generated for AI and search consumption. Total tools: 120.
 - Client-Side Tools SEO Playbook (2026): https://getuploadless.vercel.app/blog/client-side-tools-seo-playbook-2026
 - Decode JWTs & Generate SHA-256 Hashes Safely: https://getuploadless.vercel.app/blog/decode-jwt-and-generate-hashes-safely-in-the-browser
 - Convert CSV, JSON & YAML Locally (No Uploads): https://getuploadless.vercel.app/blog/convert-csv-json-yaml-without-uploading-data
+- Fluid CSS clamp(), Palettes & WCAG Contrast: https://getuploadless.vercel.app/blog/fluid-css-clamp-palettes-and-wcag-contrast
+- Validate JSON, URLs & Number Bases Offline: https://getuploadless.vercel.app/blog/validate-json-query-strings-and-bases-offline
 
 ## Canonical Guidance
 - Canonical host: https://getuploadless.vercel.app

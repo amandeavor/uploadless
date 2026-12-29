@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -37,7 +38,7 @@ export default function HmacGenerator() {
 
   const copy = () => {
     if (!digest) return;
-    void navigator.clipboard.writeText(digest).catch(() => {});
+    void copyWithToast(digest);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

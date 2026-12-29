@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Check, Copy, Plus, Trash2 } from "lucide-react";
 
@@ -37,7 +38,7 @@ export default function QueryStringBuilder() {
   };
 
   const copy = () => {
-    void navigator.clipboard.writeText(builtUrl).catch(() => {});
+    void copyWithToast(builtUrl);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

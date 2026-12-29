@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Copy, Check, Ruler, Scale } from "lucide-react";
 
@@ -98,9 +99,9 @@ export default function BmiCalculator() {
 
   function handleCopy() {
     if (!result) return;
-    void navigator.clipboard.writeText(
+    void copyWithToast(
       `BMI: ${result.bmi}\nCategory: ${result.category}`,
-    ).catch(() => {});
+    );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

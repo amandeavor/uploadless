@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Clipboard, Download, LoaderCircle, Type } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
@@ -87,7 +88,7 @@ export default function PdfToTxt() {
 
   async function handleCopy() {
     if (!resultText.trim()) return;
-    await void navigator.clipboard.writeText(resultText).catch(() => {});
+    await void copyWithToast(resultText);
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   }

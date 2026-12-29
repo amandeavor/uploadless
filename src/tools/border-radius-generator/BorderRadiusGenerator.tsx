@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -11,7 +12,7 @@ export default function BorderRadiusGenerator() {
   const css = `border-radius: ${tl}px ${tr}px ${br}px ${bl}px;`;
 
   const copy = () => {
-    void navigator.clipboard.writeText(css).catch(() => {});
+    void copyWithToast(css);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

@@ -292,6 +292,58 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "fluid-css-clamp-palettes-and-wcag-contrast",
+    title: "Fluid CSS clamp(), Palettes & WCAG Contrast",
+    description:
+      "Design accessible, responsive CSS scales using clamp(), harmonious color palettes, and verified AA/AAA contrast ratios right in your browser.",
+    publishedAt: "2026-12-29",
+    readingMinutes: 4,
+    tags: ["CSS", "Design", "WCAG", "Accessibility", "Typography"],
+    isPublished: true,
+    author: DEFAULT_BLOG_AUTHOR,
+    sections: [
+      {
+        heading: "Scale typography smoothly with CSS clamp()",
+        paragraphs: [
+          "Instead of stacking four media queries for every heading, CSS clamp(min, preferred, max) interpolates font sizes continuously between your mobile and desktop viewports.",
+          "Use the CSS Clamp Generator to calculate exact viewport-relative slopes and preview your heading live before pasting it into your stylesheet.",
+        ],
+      },
+      {
+        heading: "Verify contrast on both light and dark themes",
+        paragraphs: [
+          "A palette that looks crisp on warm paper can fail readability on dark surfaces. Run your brand scale through Uploadless's Brand Token Kit in Workflows to check WCAG AA (4.5:1) and AAA (7:1) ratios against both dark obsidian and parchment in one view.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "validate-json-query-strings-and-bases-offline",
+    title: "Validate JSON, URLs & Number Bases Offline",
+    description:
+      "A quick developer workflow for validating JSON depth, building encoded query strings, and converting binary, octal, decimal, and hex values locally.",
+    publishedAt: "2026-12-29",
+    readingMinutes: 4,
+    tags: ["Developer Tools", "JSON", "URL", "Binary", "Privacy"],
+    isPublished: true,
+    author: DEFAULT_BLOG_AUTHOR,
+    sections: [
+      {
+        heading: "Catch malformed JSON before shipping",
+        paragraphs: [
+          "Paste API payloads straight into the local JSON Validator to verify syntax, key count, and nesting depth without sending internal responses to a third-party server.",
+          "Follow it up with JSON Diff or JSON to TypeScript when comparing schema changes across API versions.",
+        ],
+      },
+      {
+        heading: "Build clean query strings and convert bases fast",
+        paragraphs: [
+          "Use the Query String Builder to add, edit, and safely encode parameters with URLSearchParams, and switch to the Number Base Converter for exact BigInt conversions across binary, octal, decimal, and hex.",
+        ],
+      },
+    ],
+  },
 ];
 
 const blogPostsBySlug = new Map(blogPosts.map((post) => [post.slug, post]));

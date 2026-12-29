@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Check, Copy, Upload } from "lucide-react";
 
@@ -19,7 +20,7 @@ export default function ImageToBase64() {
   };
 
   const copy = (value: string, id: string) => {
-    void navigator.clipboard.writeText(value).catch(() => {});
+    void copyWithToast(value);
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1500);
   };

@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState, useMemo } from "react";
 import { Copy, Check, CircleDollarSign } from "lucide-react";
 
@@ -38,7 +39,7 @@ export default function LoanCalculator() {
   function handleCopy() {
     if (!results) return;
     const text = `Loan EMI: $${results.emi.toFixed(2)}\nTotal Interest: $${results.totalInterest.toFixed(2)}\nTotal Payment: $${results.totalPayment.toFixed(2)}`;
-    void navigator.clipboard.writeText(text).catch(() => {});
+    void copyWithToast(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

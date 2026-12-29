@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { toAlternatingCase, toInverseCase, toSentenceCase, toTitleCase } from "./logic";
@@ -8,7 +9,7 @@ export default function CaseConverter() {
 
   function handleCopy() {
     if (!text) return;
-    void navigator.clipboard.writeText(text).catch(() => {});
+    void copyWithToast(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

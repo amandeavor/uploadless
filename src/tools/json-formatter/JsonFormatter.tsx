@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Copy, Check, FileJson, Minus, Trash2 } from "lucide-react";
 
@@ -41,7 +42,7 @@ export default function JsonFormatter() {
 
   function handleCopy() {
     if (!output) return;
-    void navigator.clipboard.writeText(output).catch(() => {});
+    void copyWithToast(output);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

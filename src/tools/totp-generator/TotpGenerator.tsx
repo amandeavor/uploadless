@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -67,7 +68,7 @@ export default function TotpGenerator() {
 
   const copy = () => {
     if (code === "------") return;
-    void navigator.clipboard.writeText(code).catch(() => {});
+    void copyWithToast(code);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

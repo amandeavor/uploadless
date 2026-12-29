@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useEffect, useRef, useState } from "react";
 import { Copy, Check, Upload, ArrowRightLeft, Download } from "lucide-react";
 
@@ -99,7 +100,7 @@ export default function Base64Encoder() {
     if (!output) return;
 
     try {
-      await void navigator.clipboard.writeText(output).catch(() => {});
+      await void copyWithToast(output);
       setCopied(true);
 
       if (copyResetTimerRef.current !== null) {

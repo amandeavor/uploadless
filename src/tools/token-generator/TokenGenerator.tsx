@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState } from "react";
 import { Check, Copy, RefreshCw } from "lucide-react";
 
@@ -29,7 +30,7 @@ export default function TokenGenerator() {
   };
 
   const copy = () => {
-    void navigator.clipboard.writeText(token).catch(() => {});
+    void copyWithToast(token);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

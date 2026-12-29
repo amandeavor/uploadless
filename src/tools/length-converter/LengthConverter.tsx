@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState, useMemo } from "react";
 import { ArrowLeftRight, Copy, Check } from "lucide-react";
 
@@ -40,9 +41,9 @@ export default function LengthConverter() {
 
   function handleCopy() {
     if (!result) return;
-    void navigator.clipboard.writeText(
+    void copyWithToast(
       `${value} ${units[fromIdx].label} = ${result} ${units[toIdx].label}`,
-    ).catch(() => {});
+    );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

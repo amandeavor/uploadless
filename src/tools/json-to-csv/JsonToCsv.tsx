@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 
@@ -40,7 +41,7 @@ export default function JsonToCsv() {
   }, [input]);
 
   const copyCsv = () => {
-    void navigator.clipboard.writeText(result.csv).catch(() => {});
+    void copyWithToast(result.csv);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

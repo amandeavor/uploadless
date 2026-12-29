@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useState, useMemo, useDeferredValue } from "react";
 import { Copy, Check } from "lucide-react";
 
@@ -37,7 +38,7 @@ export default function WordCounter() {
 
   function handleCopy() {
     const summary = `Words: ${stats.words}\nCharacters: ${stats.characters}\nCharacters (no spaces): ${stats.charactersNoSpaces}\nSentences: ${stats.sentences}\nParagraphs: ${stats.paragraphs}\nReading Time: ${stats.readingTime}`;
-    void navigator.clipboard.writeText(summary).catch(() => {});
+    void copyWithToast(summary);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

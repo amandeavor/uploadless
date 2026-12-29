@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Clipboard, Download, LoaderCircle, ScanText, Upload } from "lucide-react";
 
@@ -85,7 +86,7 @@ export default function ImageToText() {
 
   async function copyResult() {
     if (!combinedText) return;
-    await void navigator.clipboard.writeText(combinedText).catch(() => {});
+    await void copyWithToast(combinedText);
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }

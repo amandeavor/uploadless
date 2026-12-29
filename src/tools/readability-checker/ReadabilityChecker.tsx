@@ -41,6 +41,26 @@ export default function ReadabilityChecker() {
 
   return (
     <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={() =>
+            setText(
+              "Uploadless runs fast, private tools right inside your browser. Every file stays on your machine. You get clear results without sign-ups or server queues.",
+            )
+          }
+          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Load sample
+        </button>
+        <button
+          type="button"
+          onClick={() => setText("")}
+          className="rounded-lg border border-[var(--color-border-primary)] bg-[var(--color-bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Clear
+        </button>
+      </div>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}

@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, RefreshCw, Copy, Check, AlertTriangle } from "lucide-react";
 
@@ -211,7 +212,7 @@ export default function CurrencyConverter() {
     const text = `${formatMoney(numericAmount, fromCurrency)} = ${formatMoney(conversion.converted, toCurrency)} (1 ${fromCurrency} = ${conversion.oneFromTo.toFixed(6)} ${toCurrency})`;
 
     try {
-      await void navigator.clipboard.writeText(text).catch(() => {});
+      await void copyWithToast(text);
       setCopied(true);
 
       if (copyResetTimerRef.current !== null) {

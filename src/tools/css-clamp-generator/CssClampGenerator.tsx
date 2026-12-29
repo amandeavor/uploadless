@@ -1,3 +1,4 @@
+import { copyWithToast } from "@/lib/clipboard";
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -21,7 +22,7 @@ export default function CssClampGenerator() {
 
   const copy = () => {
     if (!clampCss) return;
-    void navigator.clipboard.writeText(`font-size: ${clampCss};`).catch(() => {});
+    void copyWithToast(`font-size: ${clampCss};`);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };
